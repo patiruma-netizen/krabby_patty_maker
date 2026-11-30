@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Description of Function · Krabby Patty Maker</title>
+<meta name="description" content="One-page description of the Krabby Patty Maker&#x27;s function.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<style>
+body { margin: 0; }
+.sitenav { position: relative; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); font-family: var(--font-sans); }
+.sitenav-in { max-width: 1480px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; }
+.sitenav .brand { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.sitenav .brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px 4px; flex-wrap: wrap; }
+.sitenav a.l { display: block; padding: 4px 9px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+.sitenav a.l:hover { color: var(--ink); background: var(--accent-soft); }
+.sitenav a.l[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 6px 6px 0 0; }
+.sitenav nav { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .sitenav nav { flex: 1 1 100%; } .sitenav ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; } }
+@media print { .sitenav { display: none; } }
+</style><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><i aria-hidden="true"></i>Krabby Patty Maker</a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html" aria-current="page">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html">Gems of Wisdom</a></li></ul></nav></div></header>
+<main class="page">
+<article class="prose"><p class="eyebrow">Description of function</p><h1>Krabby Patty Maker</h1>
+<h2><strong>Project Overview</strong></h2>
+<p>The Krabby Patty Maker is an interactive, SpongeBob-themed cooking game that puts the player in the shoes of a fry cook at the Krusty Krab. The objective is to assemble, season, and cook a Krabby Patty by completing a series of timed tasks using physical ingredient tokens and cooking controls. Throughout the game, the player receives visual and auditory feedback indicating their progress. If the player successfully completes the game without accumulating five strikes, the machine rewards them with a gummy Krabby Patty.</p>
+<h2><strong>Gameplay and User Experience</strong></h2>
+<p>The game begins when the player presses the start button. The heat knob must be turned all the way off first; otherwise the display shows &quot;TURN OFF HEAT!&quot; and the game doesn&#x27;t start. The player then has 90 seconds to make a Krabby Patty from four ingredients: patty, cheese, vegetables, and buns. Because the Krabby Patty formula is a secret, each ingredient appears on the LED matrix as a jumbled word (for example, &quot;INSERT: YTTAP&quot;). Each ingredient is a uniquely shaped physical token that fits an opening on the front of the machine. The LED above the correct opening lights up to show which ingredient to insert, and optoreflective sensors detect when it goes in.</p>
+<p>After the patty is inserted, the player cooks it with a rotary potentiometer that sets the heat. Three servo-driven analog dials show the current temperature, the target temperature, and the time left in the game. The player first turns the knob until the current temperature matches the target. Then the target starts jumping to new values every two seconds, and the player follows it with the knob. After cooking comes seasoning: a button disguised as a seasoning prop must be pressed exactly the number of times shown on the display (two to five, chosen at random) within 10 seconds. The cheese and vegetables each need their own heat setting, and the player must hold the heat steady until that ingredient has finished cooking. Finally, the player turns the heat off before adding the buns.</p>
+<p>Each task has a time limit. The player gets a strike, signalled by a buzzer and a message on the display, for finishing a task too late, inserting the wrong ingredient, seasoning the wrong number of times, or leaving the heat too high or too low for more than five seconds. At the end, the score is shown out of five, with one point lost per strike. A player who finishes with fewer than five strikes receives a gummy Krabby Patty from the dispenser. If the player stops interacting for 20 seconds, the game resets.</p>
+<h2><strong>Mechanical Design</strong></h2>
+<p>The main enclosure is constructed primarily from laser-cut ⅛-inch Duron panels connected using custom 3D-printed brackets, machine screws, and hex nuts. The enclosure houses the electrical components and mechanical subsystems while providing a themed interface for the player.</p>
+<p>The ingredient tokens and their corresponding openings were designed with distinct geometries to differentiate the four ingredients. Once inserted, the tokens travel down a shared internal chute onto the cooking pan. The cooking pan and stovetop graphics help simulate the experience of preparing a Krabby Patty. The seasoning input consists of a pushbutton with a custom Duron piece attached to its surface. Three servo motors drive the analog dials, while a fourth servo motor actuates a custom candy dispensing mechanism that releases an individually wrapped gummy Krabby Patty.</p>
+<h2><strong>Electrical and Software Functionality</strong></h2>
+<p>The inputs are:</p>
+<ul>
+<li>four optoreflective IR sensors, one behind each ingredient opening</li>
+<li>two momentary pushbuttons: the start button and the seasoning button</li>
+<li>a 10 kΩ potentiometer that acts as the heat knob, read by the PIC32&#x27;s 10-bit ADC</li>
+</ul>
+<p>The outputs are:</p>
+<ul>
+<li>an LED matrix display made of four MAX7219-driven 8×8 modules over SPI</li>
+<li>four indicator LEDs, one for each ingredient</li>
+<li>an active piezoelectric buzzer, switched on and off by a PWM output through the 74ACT244 buffer</li>
+<li>four servo motors on 50 Hz PWM: three analog dials (current temperature, target temperature and game time remaining) and the treat dispenser</li>
+</ul>
+<p>The software is built on an event-driven Events and Services framework. Five cooperating state machines each own one part of the system.</p>
+<ul>
+<li>Game service: steps through the game, enforces each task&#x27;s time limit, counts strikes, and resets the game after 20 seconds without player input.</li>
+<li>Heat service: reads the heat knob every 50 ms and compares it with the target temperature for the current stage. Hysteresis keeps a knob sitting at the edge of a zone from flickering between zones. The service gives a strike if the heat stays too high or too low for five seconds, and it runs the cooking challenge in which the target moves.</li>
+<li>Message service: decides what the display shows. Game warnings such as &quot;WRONG INGREDIENT&quot; go on top of heat warnings, which go on top of the main prompt. The service scrolls the active text smoothly, one column at a time.</li>
+<li>LED service: sends that text to the display one row per event, so no service ever waits on the display.</li>
+<li>Servo service: turns target angles from the other services into pulse widths for the dials and the dispenser.</li>
+</ul>
+<p>Separate event checkers debounce the buttons and sensors without blocking, and post each press or token insertion to the game. At the end of the game, the software calculates a score out of five from the strike count, and dispenses a reward if the score is above zero.</p>
+</article>
+</main>
+<footer class="foot"><div>Krabby Patty Maker · ME218A · Fall 2026</div></footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gems of Wisdom · Krabby Patty Maker</title>
+<meta name="description" content="Gems of Wisdom for future generations of 218ers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<style>
+body { margin: 0; }
+.sitenav { position: relative; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); font-family: var(--font-sans); }
+.sitenav-in { max-width: 1480px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; }
+.sitenav .brand { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.sitenav .brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px 4px; flex-wrap: wrap; }
+.sitenav a.l { display: block; padding: 4px 9px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+.sitenav a.l:hover { color: var(--ink); background: var(--accent-soft); }
+.sitenav a.l[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 6px 6px 0 0; }
+.sitenav nav { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .sitenav nav { flex: 1 1 100%; } .sitenav ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; } }
+@media print { .sitenav { display: none; } }
+</style><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><i aria-hidden="true"></i>Krabby Patty Maker</a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html" aria-current="page">Gems of Wisdom</a></li></ul></nav></div></header>
+<main class="page">
+<article class="prose"><p class="eyebrow">For future generations of 218ers</p><h1>Gems of Wisdom</h1><ol class="gems"><li><h2>Be anal about starting early.</h2><p>You should feel some sense of urgency within the first few days of the project. If you don&#x27;t, that stress will almost certainly accumulate toward the end. Make an active effort to stay ahead of your milestones rather than simply meeting them.</p></li><li><h2>Build independently, integrate intentionally.</h2><p>Try to develop as much of the software, electrical systems, and mechanical hardware independently as possible. Make sure each subsystem is robust and functional on its own, while leaving at least the final two days dedicated to integration, testing, and debugging.</p></li><li><h2>If your answer is “we&#x27;ll figure it out,” figure it out now.</h2><p>Don&#x27;t brush over unresolved design questions with the assumption that they&#x27;ll be easier to address later. More often than not, these problems become harder to solve as other parts of the project are built around them.</p></li><li><h2>Be intentional about where you introduce complexity.</h2><p>We wanted our mechanical enclosure to emulate a cooking hood, which introduced considerable complexity and made fabrication take much longer than anticipated. However, we were intentional about keeping the scope of our gameplay and electrical systems relatively simple. Think critically about where added complexity actually improves the user experience and whether it is worth the additional time.</p></li><li><h2>Communicate consistently and trust your teammates.</h2><p>Keep one another updated on milestones, progress, and changes that might affect other subsystems. A lot of the work will inevitably happen asynchronously, so trusting your teammates to deliver on their responsibilities is just as important as maintaining good communication.</p></li><li><h2>Label your wires.</h2><p>It will save you time, pain, and energy as you move along.</p></li></ol></article>
+</main>
+<footer class="foot"><div>Krabby Patty Maker · ME218A · Fall 2026</div></footer>
+</body>
+</html>

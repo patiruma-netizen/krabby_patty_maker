@@ -1,0 +1,87 @@
+/* Krabby Patty Maker report site: same tokens and type as the interactive pages. */
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --ink: #1b2a44; --muted: #5a6982; --line: #cfd8e5; --edge: #3d4e6b;
+  --panel: #fbfcfe; --accent: #c2410c; --accent-soft: #fde8db;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141f; --surface: #151d2b; --ink: #dae3f2; --muted: #8e9cb4; --line: #2b384e; --edge: #a9b8d0;
+    --panel: #172131; --accent: #fb8a4c; --accent-soft: #3b2417; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141f; --surface: #151d2b; --ink: #dae3f2; --muted: #8e9cb4; --line: #2b384e; --edge: #a9b8d0;
+  --panel: #172131; --accent: #fb8a4c; --accent-soft: #3b2417; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+a { color: var(--accent); text-underline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 36px max(16px, env(safe-area-inset-right, 0px)) 56px max(16px, env(safe-area-inset-left, 0px)); }
+.eyebrow { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; }
+h2 { font-size: 21px; line-height: 1.3; margin: 34px 0 10px; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 80ch; margin: 0 0 18px; }
+.foot { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+.foot div { max-width: 1180px; margin: 0 auto; padding: 18px 16px 28px; }
+
+/* Home */
+.hero { padding: 8px 0 10px; }
+.hero h1 { font-size: clamp(36px, 7vw, 60px); margin-bottom: 16px; }
+.lede { font-size: clamp(17px, 2.2vw, 19px); max-width: 68ch; margin: 0 0 26px; }
+.facts { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; }
+.facts b { font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: 13.5px; }
+@media (max-width: 600px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sec-h { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 40px 0 12px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.card { display: grid; gap: 4px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; color: var(--ink); text-decoration: none; transition: border-color 0.12s, transform 0.12s; }
+.card b { font-size: 16.5px; }
+.card b::after { content: " \2192"; color: var(--accent); }
+.card span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.card:hover { border-color: var(--edge); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-2px); } }
+
+/* Prose pages */
+.prose { max-width: 74ch; }
+.prose p, .prose li { max-width: 72ch; }
+.prose ul { padding-left: 22px; display: grid; gap: 4px; }
+.gems { list-style: none; counter-reset: g; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; }
+.gems li { counter-increment: g; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 10px; padding: 14px 18px 14px 56px; position: relative; }
+.gems li::before { content: counter(g); position: absolute; left: 18px; top: 13px; font-weight: 700; font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.gems h2 { margin: 0 0 4px; font-size: 18px; }
+.gems p { margin: 0; color: var(--ink); }
+
+/* PDF pages */
+.wide { max-width: none; }
+.pdf-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+.btn { display: inline-block; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 6px 13px; text-decoration: none; }
+.btn:hover { border-color: var(--edge); }
+.pdf { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.pdf iframe { display: block; width: 100%; height: min(82vh, 980px); border: 0; background: #fff; }
+.pdf-fallback { position: absolute; inset: auto 0 0 0; margin: 0; padding: 8px 14px; font-size: 13px; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); }
+@media (min-width: 761px) { .pdf-fallback { display: none; } }
+
+/* BOM */
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table.bom { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 860px; }
+.bom th, .bom td { padding: 8px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.bom thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; background: var(--panel); position: sticky; top: 0; }
+.bom tr.sec th { background: var(--panel); font-size: 13px; letter-spacing: 0.04em; color: var(--ink); padding-top: 12px; }
+.bom .id { font-family: var(--font-mono); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.bom .pn { font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.bom .q { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bom tbody tr:not(.sec):hover td { background: var(--accent-soft); }
+.bom tfoot th, .bom tfoot td { border-bottom: 0; font-weight: 700; }
+.bom tfoot th { text-align: right; }
+
+@media print {
+  body { background: #fff; }
+  .pdf-tools { display: none; }
+  .card, .facts li, .gems li, .tbl-wrap { break-inside: avoid; }
+}

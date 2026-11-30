@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krabby Patty Maker · Krabby Patty Maker</title>
+<meta name="description" content="ME218A final project: an interactive Krabby Patty cooking game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<style>
+body { margin: 0; }
+.sitenav { position: relative; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); font-family: var(--font-sans); }
+.sitenav-in { max-width: 1480px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; }
+.sitenav .brand { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.sitenav .brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); display: inline-block; }
+.sitenav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px 4px; flex-wrap: wrap; }
+.sitenav a.l { display: block; padding: 4px 9px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 13.5px; white-space: nowrap; }
+.sitenav a.l:hover { color: var(--ink); background: var(--accent-soft); }
+.sitenav a.l[aria-current="page"] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); border-radius: 6px 6px 0 0; }
+.sitenav nav { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) { .sitenav nav { flex: 1 1 100%; } .sitenav ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; } }
+@media print { .sitenav { display: none; } }
+</style><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><i aria-hidden="true"></i>Krabby Patty Maker</a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html">Gems of Wisdom</a></li></ul></nav></div></header>
+<main class="page">
+
+<section class="hero">
+  <p class="eyebrow">ME218A · Fall 2026 · Final project</p>
+  <h1>Krabby Patty Maker</h1>
+  <p class="lede">The Krabby Patty Maker is an interactive, SpongeBob-themed cooking game that puts the player in the shoes of a fry cook at the Krusty Krab. The objective is to assemble, season, and cook a Krabby Patty by completing a series of timed tasks using physical ingredient tokens and cooking controls. Throughout the game, the player receives visual and auditory feedback indicating their progress. If the player successfully completes the game without accumulating five strikes, the machine rewards them with a gummy Krabby Patty.</p>
+  <ul class="facts">
+    <li><b>90 s</b><span>game</span></li>
+    <li><b>4</b><span>ingredient tokens</span></li>
+    <li><b>3</b><span>servo-driven dials</span></li>
+    <li><b>5</b><span>framework services</span></li>
+  </ul>
+</section>
+<section aria-labelledby="sec-h">
+  <h2 id="sec-h" class="sec-h">Report</h2>
+  <div class="cards">
+    <a class="card" href="description.html"><b>Description of function</b><span>How the game plays, the mechanical design, and the electrical and software functionality.</span></a><a class="card" href="schematic.html"><b>Schematic</b><span>The full circuit: PIC32MX170F256B, 74ACT244 buffer, sensors, buttons, display, buzzer, servos and supply.</span></a><a class="card" href="drawings.html"><b>Dimensioned drawings</b><span>Master build drawing of the enclosure at 1:5, with orthographic and isometric views.</span></a><a class="card" href="bom.html"><b>Bill of materials</b><span>All 28 line items: mechanical, electrical and miscellaneous, with quantities and suppliers.</span></a><a class="card" href="state-diagrams.html"><b>State diagrams</b><span>Interactive state machines for all five services. Click a transition to see its event, guard and actions.</span></a><a class="card" href="pseudocode.html"><b>Pseudocode</b><span>Structured-English pseudocode for every function, with the matching C source alongside.</span></a><a class="card" href="code.html"><b>Header and code listings</b><span>Every C source and header the build uses, searchable, with links between functions.</span></a><a class="card" href="gems.html"><b>Gems of Wisdom</b><span>What we would tell future generations of 218ers.</span></a>
+  </div>
+</section>
+
+</main>
+<footer class="foot"><div>Krabby Patty Maker · ME218A · Fall 2026</div></footer>
+</body>
+</html>
