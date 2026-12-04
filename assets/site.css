@@ -178,3 +178,22 @@ table.bom-full { min-width: 1100px; }
 .watch-text p { margin: 0 0 12px; max-width: 60ch; }
 .muted { color: var(--muted); font-size: 14px; }
 @media (max-width: 700px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch video { max-width: 360px; } }
+
+/* Drawings: 3D viewer */
+.cad { margin-bottom: 8px; }
+.cad-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.cad-tab { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.cad-tab:hover { border-color: var(--edge); }
+.cad-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cad-stage { position: relative; height: min(68vh, 560px); min-height: 300px; background: radial-gradient(circle at 50% 40%, var(--surface), var(--panel)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.cad-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.cad-stage canvas:active { cursor: grabbing; }
+.cad-status { position: absolute; inset: auto 0 0 0; margin: 0; padding: 10px 14px; font-size: 14px; color: var(--muted); }
+.cad.ready .cad-status { inset: 0; display: grid; place-items: center; text-align: center; }
+.cad-status[hidden] { display: none !important; }
+.cad-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+.cad-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.cad-actions button.btn { font: inherit; font-size: 14px; cursor: pointer; }
+.cad-spin[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.cad:not(.ready) .cad-spin, .cad:not(.ready) .cad-reset { display: none; }
+@media print { .cad { display: none; } }
