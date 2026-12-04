@@ -158,3 +158,23 @@ table.bom-full { min-width: 1100px; }
   .sysmap .blk-info[hidden] { display: block; }
   .info-prompt, .schzoom-bar .btn, .swipe-hint { display: none; }
 }
+
+/* Home: timeline and video */
+.tl-sec, .watch { margin-top: 40px; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
+.tl-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 0 14px; overflow: hidden; position: relative; }
+.tl-item:nth-child(4) .tl-fig img { object-position: center 8%; }
+.tl-fig { margin: 0; aspect-ratio: 4 / 3; background: var(--panel); overflow: hidden; }
+.tl-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tl-date { margin: 12px 16px 2px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+.tl-date::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
+.tl-item h3 { margin: 0 16px 4px; font-size: 17px; }
+.tl-item p:not(.tl-date) { margin: 0 16px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.timeline::after { content: ""; position: absolute; left: 24px; right: 24px; top: -10px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-soft)); }
+@media (max-width: 900px) { .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .timeline { grid-template-columns: minmax(0, 1fr); } .timeline::after { display: none; } }
+.watch-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+.watch video { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.watch-text p { margin: 0 0 12px; max-width: 60ch; }
+.muted { color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch video { max-width: 360px; } }

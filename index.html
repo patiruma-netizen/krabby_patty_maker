@@ -33,7 +33,7 @@ body { margin: 0; }
   <h1>Krabby Patty Maker</h1>
   <p class="lede">The Krabby Patty Maker is an interactive, SpongeBob-themed cooking game that puts the player in the shoes of a fry cook at the Krusty Krab. The objective is to assemble, season, and cook a Krabby Patty by completing a series of timed tasks using physical ingredient tokens and cooking controls. Throughout the game, the player receives visual and auditory feedback indicating their progress. If the player successfully completes the game without accumulating five strikes, the machine rewards them with a gummy Krabby Patty.</p>
   <ul class="facts">
-    <li><b>90 s</b><span>game</span></li>
+    <li><b>~60 s</b><span>game (90 s max)</span></li>
     <li><b>4</b><span>ingredient tokens</span></li>
     <li><b>3</b><span>servo-driven dials</span></li>
     <li><b>5</b><span>framework services</span></li>
@@ -48,6 +48,23 @@ body { margin: 0; }
   <h2 id="sec-h" class="sec-h">Report</h2>
   <div class="cards">
     <a class="card" href="description.html"><b>Description of function</b><span>How the game plays, the mechanical design, and the electrical and software functionality.</span></a><a class="card" href="schematic.html"><b>Schematic</b><span>The full circuit: PIC32MX170F256B, 74ACT244 buffer, sensors, buttons, display, buzzer, servos, and the breadboard power module and servo supply.</span></a><a class="card" href="drawings.html"><b>Dimensioned drawings</b><span>Dimensioned master build of the enclosure at 1:7, plus an isometric drawing at 1:5.</span></a><a class="card" href="bom.html"><b>Bill of materials</b><span>All 29 line items: mechanical, electrical and miscellaneous, with quantities and suppliers.</span></a><a class="card" href="state-diagrams.html"><b>State diagrams</b><span>Interactive state machines for all five services. Click a transition to see its event, guard and actions.</span></a><a class="card" href="pseudocode.html"><b>Pseudocode</b><span>Structured-English pseudocode for every function, with the matching C source alongside.</span></a><a class="card" href="code.html"><b>Header and code listings</b><span>Every C source and header the build uses, searchable, with links between functions.</span></a><a class="card" href="gems.html"><b>Gems of Wisdom</b><span>What we would tell future generations of 218ers.</span></a>
+  </div>
+</section>
+<section class="tl-sec" aria-labelledby="tl-h">
+  <h2 id="tl-h" class="sec-h">From build to final</h2>
+  <ol class="timeline"><li class="tl-item"><figure class="tl-fig"><img src="files/media/build-wiring-v0.jpg" width="900" height="675" loading="lazy" alt="Inside the first version: breadboards and a web of jumper wires behind the token openings."></figure><p class="tl-date">5 days before 11/18</p><h3>Build sprint</h3><p>Most of the machine came together in about five days: the enclosure, the wiring and the first full version of the firmware.</p></li><li class="tl-item"><figure class="tl-fig"><img src="files/media/team-1118.jpg" width="900" height="675" loading="lazy" alt="Two team members standing beside the Krabby Patty Maker at the presentation while a guest plays."></figure><p class="tl-date">11/18</p><h3>User testing</h3><p>At the grading session and the public presentation, real players tried the machine for the first time. Watching them showed us what to fix.</p></li><li class="tl-item"><figure class="tl-fig"><img src="files/media/wiring-v1.jpg" width="700" height="933" loading="lazy" alt="Inside the updated version: the wiring rerouted and taped down around the token chute."></figure><p class="tl-date">11/20 – 11/30</p><h3>Tuning and robustness</h3><p>We rerouted and secured the wiring, added the moving-target “follow the dial” cooking stage, replaced the flat tokens with 3D-printed ones, and tuned the timing, messages and strike rules.</p></li><li class="tl-item"><figure class="tl-fig"><img src="files/media/machine-v1.jpg" width="700" height="933" loading="lazy" alt="The updated Krabby Patty Maker from the front, with its 3D-printed yellow and pink ingredient tokens beside the pan."></figure><p class="tl-date">12/4</p><h3>Final version</h3><p>This report documents the updated machine. The code on this site is the post-testing firmware.</p></li></ol>
+</section>
+<section class="watch" aria-labelledby="watch-h">
+  <h2 id="watch-h" class="sec-h">Watch a game</h2>
+  <div class="watch-grid">
+    <video controls preload="metadata" playsinline width="540" height="960" poster="files/media/gameplay-1118-poster.jpg">
+      <source src="files/media/gameplay-1118.mp4" type="video/mp4">
+      <a href="files/media/gameplay-1118.mp4">Download the gameplay video</a>
+    </video>
+    <div class="watch-text">
+      <p>A guest plays a full round on 11/18, before the post-testing changes. Watch for the four steps: press start, insert the ingredient tokens as the LEDs and the scrolling display ask for them, cook with the heat knob while the dials move, and press the seasoning button.</p>
+      <p class="muted">This is the earlier version, with flat tokens. More videos of the updated machine are coming.</p>
+    </div>
   </div>
 </section>
 
