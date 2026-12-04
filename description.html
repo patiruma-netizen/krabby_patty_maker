@@ -59,6 +59,32 @@ body { margin: 0; }
 <li>Servo service: turns target angles from the other services into pulse widths for the dials and the dispenser.</li>
 </ul>
 <p>Separate event checkers debounce the buttons and sensors without blocking, and post each press or token insertion to the game. At the end of the game, the software calculates a score out of five from the strike count, and dispenses a reward if the score is above zero.</p>
+<h2 id="details"><strong>Game Details and Practical Notes</strong></h2>
+<p>Answers to questions from our peer review, taken from the firmware and the build.</p>
+<h3>How long a game takes</h3>
+<p>The stage timers alone add up to about 57 seconds: 20 s of cooking, a 10 s seasoning window, a 2.5 s seasoning result, and 12 s each for cheese and vegetables. These stages always run their full length, so even a perfect player needs about 60 seconds once inserting the patty, turning off the heat and adding the buns are included. A game can never be shorter than 30 seconds. The 90 seconds shown on the time dial is the upper limit. When it runs out, the game goes straight to the score.</p>
+<h3>Welcoming mode</h3>
+<p>When the game is idle, the display scrolls &quot;Press start button to play&quot;, the time dial rests at zero, and the current-temperature dial follows the heat knob, so anyone who turns the knob sees the machine respond. After a game ends, the score stays on the display for 20 seconds before the machine returns to this mode.</p>
+<h3>How strikes work</h3>
+<ul>
+<li>Wrong ingredient: each token only fits its own opening, so a &quot;wrong ingredient&quot; strike means inserting a token out of order, for example the cheese while the game is waiting for the patty. A token that triggers its sensor twice within one second of being accepted does not count again.</li>
+<li>Heat: if the heat stays too high or too low for five seconds, the player gets a strike and a heat warning, and the five-second timer starts again. A player who stays out of the zone therefore gets one strike every five seconds. During the moving-target part of cooking there are no heat strikes.</li>
+<li>Too slow: missing a step&#x27;s time limit gives one strike, and the step gets a new time limit.</li>
+</ul>
+<h3>Messages on the display</h3>
+<p>Every warning, such as &quot;WRONG INGREDIENT&quot;, scrolls all the way across at least once before the display goes back to the current prompt. Game warnings take priority over heat warnings, and a heat warning waits until the game warning has finished.</p>
+<h3>When the treat is dispensed</h3>
+<p>The treat is dispensed whenever the final score is above zero (fewer than five strikes). That includes a game that ends because the 90-second limit ran out before the recipe was finished; the firmware does not separately check that every ingredient was added.</p>
+<h3>What counts as inactivity</h3>
+<p>Pressing either button, inserting a token, or turning the knob by more than about 2% of its range counts as interaction and restarts the 20-second inactivity timer. Starting a new stage does not restart it, so a player who holds the knob completely still for 20 seconds will see the game reset, even during a cooking stage.</p>
+<h3>Treat dispenser</h3>
+<p>The gummies sit in a vertical chute that holds about five and is refilled by hand from the top. When a qualifying round ends, the dispenser servo swings a claw that pushes the bottom gummy out of the chute onto a slide down to the player, then returns to its rest position so the next gummy drops into place.</p>
+<h3>Between players</h3>
+<p>Ingredient tokens land on the pan and are collected by hand after each game. A jammed token or gummy is also cleared by hand.</p>
+<h3>Inside the enclosure</h3>
+<p>The breadboards and wiring are held in place inside the enclosure mainly with tape.</p>
+<h3>Where the code handles these</h3>
+<p>Some state-diagram transitions happen outside each service&#x27;s Run function. In <a href="code.html#GeneralGameService.c">GeneralGameService.c</a>, the 20-second inactivity reset (G24) is checked at the top of RunGameService before the state switch, and the 90-second limit (G23) is detected in the helper HandleOverallGameTick. In <a href="code.html#MessageService.c">MessageService.c</a>, most transitions start in the functions other services call (MS_SetMessage, MS_RequestHeatOverride and MS_RequestGameOverride) rather than in RunMessageService. The &quot;// Gxx&quot; tags in the code match the transition IDs on the <a href="state-diagrams.html">state diagrams</a>.</p>
 </article>
 </main>
 <footer class="foot"><div>Krabby Patty Maker · ME218A · Fall 2026</div></footer>
