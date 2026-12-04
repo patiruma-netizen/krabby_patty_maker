@@ -156,6 +156,99 @@ body { margin: 0; }
     <p>Version 2, drawn from the working copy of <code>ProjectSource/</code> on 22 Nov 2026. One diagram per framework service. Click any transition label, any row inside a state, or any table row to see its actions.</p>
   </header>
 
+<!-- arch:start -->
+<style>
+/* Architecture (event-flow) diagram */
+.arch { margin: 6px 0 26px; }
+.arch h2 { font-size: 20px; margin: 0 0 6px; }
+.arch > p { color: var(--muted); margin: 0 0 10px; max-width: 85ch; }
+.arch-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.arch-legend .lg { display: inline-block; width: 30px; height: 0; border-top: 2px solid var(--edge); vertical-align: middle; margin-right: 8px; }
+.arch-legend .lg.call { border-top-style: dashed; }
+.arch-legend .lg.hw { border-top: 1.5px solid var(--muted); opacity: .7; }
+.arch-fig { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.arch-svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--font-sans); }
+.arch-svg .node { cursor: pointer; transition: opacity .2s; }
+.arch-svg .node:focus { outline: none; }
+.arch-svg .node rect { fill: var(--panel); stroke: var(--edge); stroke-width: 1.3; transition: fill .2s, stroke .2s; }
+.arch-svg .node.svc rect { fill: var(--state, var(--panel)); stroke: var(--state-stroke, var(--edge)); stroke-width: 1.8; }
+.arch-svg .node.hw rect { stroke-dasharray: 5 4; stroke: var(--muted); }
+.arch-svg .node:hover rect, .arch-svg .node:focus-visible rect { stroke: var(--accent); }
+.arch-svg .node:focus-visible rect { stroke-width: 3; }
+.arch-svg .node.sel rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.6; }
+.arch-svg .node.nb rect { stroke: var(--accent); }
+.arch-svg .t { font-size: 15px; font-weight: 600; fill: var(--ink); }
+.arch-svg .s { font-size: 12px; fill: var(--muted); font-family: var(--font-mono); }
+.arch-svg .arr polyline { fill: none; stroke: var(--edge); stroke-width: 1.8; }
+.arch-svg .arr.call polyline:not(.halo) { stroke-dasharray: 6 4; }
+.arch-svg .arr.hw polyline { stroke: var(--muted); stroke-width: 1.4; }
+.arch-svg .arr .halo { stroke: var(--surface); stroke-width: 8; marker-end: none; }
+.arch-svg .arr text { font-size: 11.5px; fill: var(--muted); }
+.arch-svg .ah { fill: var(--edge); }
+.arch-svg .ah-on { fill: var(--accent); }
+.arch-svg .arr.on polyline:not(.halo) { stroke: var(--accent); stroke-width: 3; marker-end: url(#ah-on); }
+.arch-svg .arr.on text { fill: var(--accent); font-weight: 600; }
+.arch.has-sel .node:not(.sel):not(.nb) { opacity: .45; }
+.arch.has-sel .arr:not(.on) { opacity: .3; }
+.arch-info { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+.arch-prompt { margin: 0; color: var(--muted); }
+.arch-item h3 { margin: 0 0 4px; font-size: 17px; }
+.arch-item > p { margin: 0 0 8px; max-width: 90ch; }
+.arch-item + .arch-item { margin-top: 16px; }
+.arch.js .arch-item + .arch-item { margin-top: 0; }
+.arch-tbl { border-collapse: collapse; font-size: 13.5px; margin: 0 0 8px; }
+.arch-tbl th { text-align: left; font-weight: 600; color: var(--muted); padding: 3px 14px 3px 0; vertical-align: top; white-space: nowrap; }
+.arch-tbl td { padding: 3px 0; }
+.arch-tbl code { font-family: var(--font-mono); font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin: 1px 2px 1px 0; display: inline-block; }
+.arch-hint { display: none; font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+@media (max-width: 800px) { .arch-hint { display: block; } .arch-tbl th { white-space: normal; } }
+@media print { .arch .arch-item[hidden] { display: block; } .arch-prompt, .arch-hint { display: none; } }
+</style>
+<section id="arch" class="arch" aria-labelledby="arch-h">
+<h2 id="arch-h">How the services talk to each other</h2>
+<p>The big picture before the individual state machines. Inputs on the left, outputs on the right. Each arrow is an event one part of the code posts to another (or, for the message service, a function call). Tap a box to highlight its connections and list every event by name.</p>
+<div class="arch-legend"><span><i class="lg ev"></i>Event (posted to a service queue)</span><span><i class="lg call"></i>Function call</span><span><i class="lg hw"></i>Hardware signal</span></div>
+<div class="arch-fig"><svg class="arch-svg" viewBox="0 0 1180 510" role="group" aria-label="Software architecture: event checkers and five services, with the events they pass"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="ah"/></marker><marker id="ah-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="ah-on"/></marker></defs><g class="arr hw" data-k="inputs checkers"><polyline points="180,115 218,115" marker-end="url(#ah)"/><text x="199" y="107" text-anchor="middle">pins</text></g><g class="arr ev" data-k="checkers game"><polyline points="380,115 468,115" marker-end="url(#ah)"/><text x="424" y="107" text-anchor="middle">presses, tokens</text></g><g class="arr hw" data-k="knob heat"><polyline points="180,405 468,405" marker-end="url(#ah)"/><text x="324" y="397" text-anchor="middle">read by the ADC every 50 ms</text></g><g class="arr ev" data-k="game heat"><polyline points="545,260 545,338" marker-end="url(#ah)"/><text x="538" y="303" text-anchor="end">setpoints</text></g><g class="arr ev" data-k="heat game"><polyline points="630,340 630,262" marker-end="url(#ah)"/><text x="637" y="303" text-anchor="start">heat events</text></g><g class="arr hw" data-k="game leds"><polyline points="700,51 788,51" marker-end="url(#ah)"/><text x="744" y="44" text-anchor="middle">pins</text></g><g class="arr call" data-k="game message"><polyline points="700,150 788,150" marker-end="url(#ah)"/><text x="744" y="142" text-anchor="middle">messages</text></g><g class="arr call" data-k="heat message"><polyline points="700,365 735,365 735,172 788,172" marker-end="url(#ah)"/><text x="762" y="186" text-anchor="middle">warnings</text></g><g class="arr ev" data-k="game servo"><polyline class="halo" points="700,240 755,240 755,385 788,385"/><polyline points="700,240 755,240 755,385 788,385" marker-end="url(#ah)"/><text x="762" y="340" text-anchor="start">time, dispense</text></g><g class="arr ev" data-k="heat servo"><polyline points="700,430 788,430" marker-end="url(#ah)"/><text x="744" y="422" text-anchor="middle">temp dials</text></g><g class="arr ev" data-k="message led"><polyline points="875,190 875,228" marker-end="url(#ah)"/><text x="882" y="213" text-anchor="start">columns</text></g><g class="arr hw" data-k="led matrix"><polyline points="960,270 1008,270" marker-end="url(#ah)"/><text x="984" y="262" text-anchor="middle">SPI</text></g><g class="arr hw" data-k="servo servos"><polyline points="960,405 1008,405" marker-end="url(#ah)"/><text x="984" y="397" text-anchor="middle">PWM</text></g><g class="node hw" data-k="inputs" tabindex="0" role="button" aria-pressed="false" aria-label="Buttons &amp; IR sensors"><rect x="20" y="60" width="160" height="110" rx="8"/><text class="t" x="100" y="112" text-anchor="middle">Buttons &amp; IR sensors</text><text class="s" x="100" y="130" text-anchor="middle">2 buttons, 4 sensors</text></g><g class="node hw" data-k="knob" tabindex="0" role="button" aria-pressed="false" aria-label="Heat knob"><rect x="20" y="360" width="160" height="90" rx="8"/><text class="t" x="100" y="402" text-anchor="middle">Heat knob</text><text class="s" x="100" y="420" text-anchor="middle">potentiometer</text></g><g class="node code" data-k="checkers" tabindex="0" role="button" aria-pressed="false" aria-label="Event checkers"><rect x="220" y="60" width="160" height="110" rx="8"/><text class="t" x="300" y="112" text-anchor="middle">Event checkers</text><text class="s" x="300" y="130" text-anchor="middle">EventCheckers.c</text></g><g class="node svc" data-k="game" tabindex="0" role="button" aria-pressed="false" aria-label="Game service"><rect x="470" y="40" width="230" height="220" rx="12"/><text class="t" x="585" y="147" text-anchor="middle">Game service</text><text class="s" x="585" y="165" text-anchor="middle">GeneralGameService.c</text></g><g class="node svc" data-k="heat" tabindex="0" role="button" aria-pressed="false" aria-label="Heat service"><rect x="470" y="340" width="230" height="150" rx="12"/><text class="t" x="585" y="412" text-anchor="middle">Heat service</text><text class="s" x="585" y="430" text-anchor="middle">HeatService.c</text></g><g class="node hw" data-k="leds" tabindex="0" role="button" aria-pressed="false" aria-label="Indicator LEDs, buzzer"><rect x="790" y="20" width="170" height="62" rx="8"/><text class="t" x="875" y="48" text-anchor="middle">Indicator LEDs, buzzer</text><text class="s" x="875" y="66" text-anchor="middle">driven directly</text></g><g class="node svc" data-k="message" tabindex="0" role="button" aria-pressed="false" aria-label="Message service"><rect x="790" y="110" width="170" height="80" rx="12"/><text class="t" x="875" y="147" text-anchor="middle">Message service</text><text class="s" x="875" y="165" text-anchor="middle">MessageService.c</text></g><g class="node svc" data-k="led" tabindex="0" role="button" aria-pressed="false" aria-label="LED service"><rect x="790" y="230" width="170" height="80" rx="12"/><text class="t" x="875" y="267" text-anchor="middle">LED service</text><text class="s" x="875" y="285" text-anchor="middle">LEDService.c</text></g><g class="node svc" data-k="servo" tabindex="0" role="button" aria-pressed="false" aria-label="Servo service"><rect x="790" y="360" width="170" height="90" rx="12"/><text class="t" x="875" y="402" text-anchor="middle">Servo service</text><text class="s" x="875" y="420" text-anchor="middle">ServoService.c</text></g><g class="node hw" data-k="matrix" tabindex="0" role="button" aria-pressed="false" aria-label="LED matrix"><rect x="1010" y="230" width="150" height="80" rx="8"/><text class="t" x="1085" y="267" text-anchor="middle">LED matrix</text><text class="s" x="1085" y="285" text-anchor="middle">4 × MAX7219</text></g><g class="node hw" data-k="servos" tabindex="0" role="button" aria-pressed="false" aria-label="Dials &amp; dispenser"><rect x="1010" y="360" width="150" height="90" rx="8"/><text class="t" x="1085" y="402" text-anchor="middle">Dials &amp; dispenser</text><text class="s" x="1085" y="420" text-anchor="middle">4 servos</text></g></svg></div>
+<p class="arch-hint">Swipe sideways to see the whole diagram.</p>
+<div class="arch-info" aria-live="polite"><p class="arch-prompt">Tap a box to see what it does and exactly which events it sends and receives.</p><section class="arch-item" data-k="inputs"><h3>Buttons &amp; IR sensors</h3><p>The start and seasoning buttons and the four token sensors. Each one is a pin the event checkers read.</p></section><section class="arch-item" data-k="knob"><h3>Heat knob</h3><p>A potentiometer on an analog pin. Only the heat service reads it, by sampling the ADC every 50 ms; it has no event checker.</p></section><section class="arch-item" data-k="checkers"><h3>Event checkers</h3><p>Read each input pin, debounce it without blocking, and post one event to the game service when a button is pressed or a token arrives. The keyboard test mode posts the same events.</p><table class="arch-tbl"><tbody><tr><th scope="row">To Game service</th><td><code>ES_START_PRESS</code>, <code>ES_SEASONING_DETECTED</code>, <code>ES_PATTY_DETECTED</code>, <code>ES_CHEESE_DETECTED</code>, <code>ES_VEGGIES_DETECTED</code>, <code>ES_BUN_DETECTED</code></td></tr></tbody></table></section><section class="arch-item" data-k="game"><h3>Game service</h3><p>Runs the game: steps through the recipe, enforces each step&#x27;s time limit, counts strikes, and keeps the 90 s game clock and the 20 s inactivity timer. It switches the indicator LEDs and the buzzer itself.</p><table class="arch-tbl"><tbody><tr><th scope="row">From Event checkers</th><td>button and token events</td></tr><tr><th scope="row">From Heat service</th><td><code>ES_HEAT_ZONE_CHANGED</code>, <code>ES_HEAT_KNOB_MOVED</code>, <code>ES_INCREMENT_STRIKE</code>, <code>ES_HEAT_OFF_CONFIRMED</code>, <code>ES_HEAT_COOK_HIT</code></td></tr><tr><th scope="row">From its own timers</th><td><code>ES_TIMEOUT</code></td></tr><tr><th scope="row">To Heat service</th><td><code>ES_HEAT_GAME_START</code>, <code>ES_HEAT_GAME_END</code>, <code>ES_HEAT_DETECTION_ENABLE</code>, <code>ES_HEAT_DETECTION_DISABLE</code>, <code>ES_HEAT_COOK_START</code></td></tr><tr><th scope="row">To Servo service</th><td><code>ES_SERVO_TIMER_SET</code>, <code>ES_DISPENSE_TREAT</code></td></tr><tr><th scope="row">To Message service (function calls)</th><td><code>MS_SetMessage</code>, <code>MS_RequestGameOverride</code>, <code>MS_ClearGameOverride</code></td></tr></tbody></table><p><a href="#game" class="arch-go">Open the Game service state diagram ↓</a></p></section><section class="arch-item" data-k="heat"><h3>Heat service</h3><p>Samples the heat knob every 50 ms, compares it with the target for the current stage (with hysteresis), times how long the heat is too high or too low, and runs the moving-target cooking challenge.</p><table class="arch-tbl"><tbody><tr><th scope="row">From Game service</th><td>game start/end, setpoints, cooking start</td></tr><tr><th scope="row">From its own timers</th><td><code>ES_TIMEOUT</code></td></tr><tr><th scope="row">From Heat knob</th><td>ADC reading</td></tr><tr><th scope="row">To Game service</th><td><code>ES_HEAT_ZONE_CHANGED</code>, <code>ES_HEAT_KNOB_MOVED</code>, <code>ES_INCREMENT_STRIKE</code>, <code>ES_HEAT_OFF_CONFIRMED</code>, <code>ES_HEAT_COOK_HIT</code></td></tr><tr><th scope="row">To Servo service</th><td><code>ES_SERVO_CURRENT_TEMP_SET</code>, <code>ES_SERVO_SETPOINT_SET</code></td></tr><tr><th scope="row">To Message service (function calls)</th><td><code>MS_RequestHeatOverride</code>, <code>MS_ClearHeatOverride</code></td></tr></tbody></table><p><a href="#heat" class="arch-go">Open the Heat service state diagram ↓</a></p></section><section class="arch-item" data-k="message"><h3>Message service</h3><p>Decides what the display shows: a game warning over a heat warning over the main prompt. It is driven by function calls from the other services, and its own timers set the scroll speed.</p><table class="arch-tbl"><tbody><tr><th scope="row">From Game and heat services</th><td>function calls (see above)</td></tr><tr><th scope="row">From its own timers</th><td><code>ES_TIMEOUT</code></td></tr><tr><th scope="row">To LED service</th><td><code>ES_COLUMN_ARRIVED</code>, <code>ES_CLEAR_DISPLAY</code></td></tr></tbody></table><p><a href="#message" class="arch-go">Open the Message service state diagram ↓</a></p></section><section class="arch-item" data-k="led"><h3>LED service</h3><p>Keeps the display buffer and sends it to the LED matrix one row per event, posting to itself between rows, so no service ever waits for the display.</p><table class="arch-tbl"><tbody><tr><th scope="row">From Message service</th><td><code>ES_COLUMN_ARRIVED</code>, <code>ES_CLEAR_DISPLAY</code></td></tr><tr><th scope="row">From itself</th><td><code>ES_DISPLAY_CHAR</code>, <code>ES_DISPLAY_DONE</code></td></tr><tr><th scope="row">To LED matrix</th><td>one row over SPI per event</td></tr></tbody></table><p><a href="#led" class="arch-go">Open the LED service state diagram ↓</a></p></section><section class="arch-item" data-k="servo"><h3>Servo service</h3><p>Turns target angles from the other services into PWM pulse widths for the three dials, and runs the dispenser&#x27;s push-and-return motion.</p><table class="arch-tbl"><tbody><tr><th scope="row">From Game service</th><td><code>ES_SERVO_TIMER_SET</code>, <code>ES_DISPENSE_TREAT</code></td></tr><tr><th scope="row">From Heat service</th><td><code>ES_SERVO_CURRENT_TEMP_SET</code>, <code>ES_SERVO_SETPOINT_SET</code></td></tr><tr><th scope="row">From its own timers</th><td><code>ES_TIMEOUT</code></td></tr><tr><th scope="row">To Dials &amp; dispenser</th><td>50 Hz PWM</td></tr></tbody></table><p><a href="#servo" class="arch-go">Open the Servo service state diagram ↓</a></p></section><section class="arch-item" data-k="leds"><h3>Indicator LEDs &amp; buzzer</h3><p>The game service sets the LED pins and switches the buzzer&#x27;s PWM directly, without a separate service.</p></section><section class="arch-item" data-k="matrix"><h3>LED matrix</h3><p>Four MAX7219-driven 8×8 panels, written by the LED service.</p></section><section class="arch-item" data-k="servos"><h3>Dials &amp; dispenser</h3><p>Three dial servos (time left, current temperature, target temperature) and the dispenser servo.</p></section></div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById("arch");
+  if (!root) return;
+  root.classList.add("js");
+  var nodes = root.querySelectorAll(".node"), arrs = root.querySelectorAll(".arr"),
+      items = root.querySelectorAll(".arch-item"), prompt = root.querySelector(".arch-prompt"), active = null;
+  function select(k) {
+    active = k;
+    var nb = {};
+    arrs.forEach(function (a) {
+      var ks = a.getAttribute("data-k").split(" "), on = !!k && ks.indexOf(k) >= 0;
+      a.classList.toggle("on", on);
+      if (on) ks.forEach(function (x) { nb[x] = 1; });
+    });
+    nodes.forEach(function (n) {
+      var nk = n.getAttribute("data-k");
+      n.classList.toggle("sel", nk === k);
+      n.classList.toggle("nb", !!k && nk !== k && !!nb[nk]);
+      n.setAttribute("aria-pressed", nk === k ? "true" : "false");
+    });
+    items.forEach(function (i) { i.hidden = i.getAttribute("data-k") !== k; });
+    prompt.hidden = !!k;
+    root.classList.toggle("has-sel", !!k);
+  }
+  nodes.forEach(function (n) {
+    n.addEventListener("click", function () { var k = n.getAttribute("data-k"); select(active === k ? null : k); });
+    n.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); n.dispatchEvent(new MouseEvent("click")); } });
+  });
+  root.addEventListener("click", function (e) {
+    var go = e.target.closest(".arch-go");
+    if (go) { setTimeout(function () { var t = document.getElementById("tabs"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 0); }
+  });
+  select(null);
+})();
+</script>
+<!-- arch:end -->
   <nav class="tabs" role="tablist" aria-label="Service" id="tabs"></nav>
 
   <div class="legend" aria-label="Legend">
