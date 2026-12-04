@@ -27,7 +27,8 @@ body { margin: 0; }
 </style><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><i aria-hidden="true"></i>Krabby Patty Maker</a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html">Gems of Wisdom</a></li></ul></nav></div></header>
 <main class="page">
 
-<section class="hero">
+<section class="hero hero-grid">
+  <div class="hero-text">
   <p class="eyebrow">ME218A · Fall 2026 · Final project</p>
   <h1>Krabby Patty Maker</h1>
   <p class="lede">The Krabby Patty Maker is an interactive, SpongeBob-themed cooking game that puts the player in the shoes of a fry cook at the Krusty Krab. The objective is to assemble, season, and cook a Krabby Patty by completing a series of timed tasks using physical ingredient tokens and cooking controls. Throughout the game, the player receives visual and auditory feedback indicating their progress. If the player successfully completes the game without accumulating five strikes, the machine rewards them with a gummy Krabby Patty.</p>
@@ -37,11 +38,16 @@ body { margin: 0; }
     <li><b>3</b><span>servo-driven dials</span></li>
     <li><b>5</b><span>framework services</span></li>
   </ul>
+  </div>
+  <figure class="hero-fig">
+    <img src="files/Krabby_Patty_Maker_Isometric.png" width="1088" height="1326" alt="Isometric CAD view of the Krabby Patty Maker enclosure: a dark gray cabinet of laser-cut panels with a sloped hood across the top. The front of the left tower has a rectangular display window, four ingredient-shaped token openings (triangle, circle, pentagon and arch) and a large opening near the base; the open bay on the right has three servo cutouts on its back wall.">
+    <figcaption>Isometric CAD view of the enclosure.</figcaption>
+  </figure>
 </section>
 <section aria-labelledby="sec-h">
   <h2 id="sec-h" class="sec-h">Report</h2>
   <div class="cards">
-    <a class="card" href="description.html"><b>Description of function</b><span>How the game plays, the mechanical design, and the electrical and software functionality.</span></a><a class="card" href="schematic.html"><b>Schematic</b><span>The full circuit: PIC32MX170F256B, 74ACT244 buffer, sensors, buttons, display, buzzer, servos and supply.</span></a><a class="card" href="drawings.html"><b>Dimensioned drawings</b><span>Master build drawing of the enclosure at 1:5, with orthographic and isometric views.</span></a><a class="card" href="bom.html"><b>Bill of materials</b><span>All 28 line items: mechanical, electrical and miscellaneous, with quantities and suppliers.</span></a><a class="card" href="state-diagrams.html"><b>State diagrams</b><span>Interactive state machines for all five services. Click a transition to see its event, guard and actions.</span></a><a class="card" href="pseudocode.html"><b>Pseudocode</b><span>Structured-English pseudocode for every function, with the matching C source alongside.</span></a><a class="card" href="code.html"><b>Header and code listings</b><span>Every C source and header the build uses, searchable, with links between functions.</span></a><a class="card" href="gems.html"><b>Gems of Wisdom</b><span>What we would tell future generations of 218ers.</span></a>
+    <a class="card" href="description.html"><b>Description of function</b><span>How the game plays, the mechanical design, and the electrical and software functionality.</span></a><a class="card" href="schematic.html"><b>Schematic</b><span>The full circuit: PIC32MX170F256B, 74ACT244 buffer, sensors, buttons, display, buzzer, servos, and the breadboard power module and servo supply.</span></a><a class="card" href="drawings.html"><b>Dimensioned drawings</b><span>Dimensioned master build of the enclosure at 1:7, plus an isometric drawing at 1:5.</span></a><a class="card" href="bom.html"><b>Bill of materials</b><span>All 29 line items: mechanical, electrical and miscellaneous, with quantities and suppliers.</span></a><a class="card" href="state-diagrams.html"><b>State diagrams</b><span>Interactive state machines for all five services. Click a transition to see its event, guard and actions.</span></a><a class="card" href="pseudocode.html"><b>Pseudocode</b><span>Structured-English pseudocode for every function, with the matching C source alongside.</span></a><a class="card" href="code.html"><b>Header and code listings</b><span>Every C source and header the build uses, searchable, with links between functions.</span></a><a class="card" href="gems.html"><b>Gems of Wisdom</b><span>What we would tell future generations of 218ers.</span></a>
   </div>
 </section>
 
