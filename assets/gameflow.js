@@ -4,8 +4,6 @@
   if (!root) return;
   var steps = Array.prototype.slice.call(root.querySelectorAll(".gf-step"));
   var chips = Array.prototype.slice.call(root.querySelectorAll(".gf-chip"));
-  var svgs = Array.prototype.slice.call(root.querySelectorAll(".gf-svg"));
-  var verBtns = Array.prototype.slice.call(root.querySelectorAll(".gf-ver button"));
   var prev = root.querySelector(".gf-prev"), next = root.querySelector(".gf-next");
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var NS = "http://www.w3.org/2000/svg";
@@ -139,22 +137,8 @@
     if (!keepHash && history.replaceState) history.replaceState(null, "", "#" + s.id);
   }
 
-  // Two drawing styles while we choose one; only the visible one is animated
-  function useVersion(v, redraw) {
-    // SVG elements have no .hidden property, so set the attribute itself
-    svgs.forEach(function (el) {
-      if (el.getAttribute("data-v") === v) el.removeAttribute("hidden"); else el.setAttribute("hidden", "");
-    });
-    verBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v ? "true" : "false"); });
-    svg = svgs.filter(function (el) { return el.getAttribute("data-v") === v; })[0] || svgs[0];
-    msgEl = svg.querySelector(".gf-msg");
-    try { localStorage.setItem("gf-ver", v); } catch (e) {}
-    if (redraw) show(cur, true, true);
-  }
-  var saved = null;
-  try { saved = localStorage.getItem("gf-ver"); } catch (e) {}
-  useVersion(saved === "b" ? "b" : "a", false);
-  verBtns.forEach(function (b) { b.addEventListener("click", function () { useVersion(b.getAttribute("data-v"), true); }); });
+  svg = root.querySelector(".gf-svg");
+  msgEl = svg.querySelector(".gf-msg");
 
   chips.forEach(function (c, j) { c.addEventListener("click", function () { show(j); }); });
   prev.addEventListener("click", function () { show(cur - 1); });
