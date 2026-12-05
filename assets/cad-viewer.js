@@ -24,7 +24,7 @@ function init(root) {
     return;
   }
   root.classList.add("ready");
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.appendChild(renderer.domElement);
   renderer.domElement.setAttribute("role", "img");
@@ -47,16 +47,21 @@ function init(root) {
   const loader = new STLLoader();
   const cache = {};
   let mesh = null, home = null, frame = null;
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Render only on demand, and never while the viewer is off-screen or the tab is hidden,
+  // so a spinning model can't slow down the rest of the page.
+  let onScreen = true;
   function render() { renderer.render(scene, camera); }
   function loop() {
     frame = null;
+    if (!onScreen || document.hidden) return;
     const moving = controls.update();
     render();
     if (moving || controls.autoRotate) frame = requestAnimationFrame(loop);
   }
-  function kick() { if (!frame) frame = requestAnimationFrame(loop); }
+  function kick() { if (!frame && onScreen && !document.hidden) frame = requestAnimationFrame(loop); }
+  new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }).observe(stage);
+  document.addEventListener("visibilitychange", kick);
   controls.addEventListener("change", kick);
 
   function resize() {
@@ -128,16 +133,17 @@ function init(root) {
     if (!home) return;
     camera.position.copy(home.pos); controls.target.set(0, 0, 0); controls.update(); kick();
   });
-  spinBtn.addEventListener("click", () => {
-    controls.autoRotate = !controls.autoRotate;
-    spinBtn.setAttribute("aria-pressed", controls.autoRotate ? "true" : "false");
+  // Rotation is off by default; the button turns it on and off.
+  function setSpin(on) {
+    controls.autoRotate = on;
+    spinBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    spinBtn.textContent = on ? "■ Stop" : "↻ Rotate";
     kick();
-  });
-  if (!reduce) { controls.autoRotate = true; spinBtn.setAttribute("aria-pressed", "true"); }
+  }
+  spinBtn.addEventListener("click", () => setSpin(!controls.autoRotate));
+  setSpin(false);
   // stop spinning as soon as the viewer is touched
-  renderer.domElement.addEventListener("pointerdown", () => {
-    if (controls.autoRotate) { controls.autoRotate = false; spinBtn.setAttribute("aria-pressed", "false"); }
-  });
+  renderer.domElement.addEventListener("pointerdown", () => { if (controls.autoRotate) setSpin(false); });
   resize();
   show(tabs[0]);
 }

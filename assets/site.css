@@ -416,3 +416,27 @@ table.bom-full { min-width: 1100px; }
 .sch-pins { margin: 0 0 8px; font-size: 14.5px; color: var(--muted); }
 .blk-pts { margin: 0 0 12px; padding-left: 1.2em; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; }
 .blk-pts li::marker { color: var(--accent); }
+
+/* Drawings page */
+.dr-lede { margin-bottom: 14px; }
+.dr-facts { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.dr-facts li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 9px 14px; display: grid; gap: 1px; min-width: 150px; }
+.dr-facts b { font-size: 16px; }
+.dr-facts span { font-size: 13.5px; color: var(--muted); }
+.dr-hint { list-style: none; margin: -2px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.dr-hint li { display: flex; align-items: center; gap: 5px; }
+.dr-hint kbd { font: 600 12.5px var(--font-sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; margin-right: 2px; }
+.dr-tags { list-style: none; margin: -2px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dr-tags li { font-size: 13.5px; font-weight: 600; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 11px; }
+.dr-key { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px 28px; align-items: center; margin: 0 0 14px; }
+.dr-map { display: block; width: 100%; height: auto; }
+.dr-map .sheet { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.dr-map .v rect { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+.dr-map .v.main rect { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+.dr-map text { font: 600 11px var(--font-sans); fill: var(--ink); text-anchor: middle; }
+.dr-map .tb rect { fill: none; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.dr-map .tb text { font-weight: 400; font-size: 9.5px; fill: var(--muted); }
+.dr-keyh { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dr-callouts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.dr-callouts li { font-size: 14.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+@media (max-width: 640px) { .dr-key { grid-template-columns: minmax(0, 1fr); } .dr-map { max-width: 320px; } }
