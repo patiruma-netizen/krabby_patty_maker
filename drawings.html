@@ -7,7 +7,7 @@
 <meta name="description" content="Dimensioned drawings of the Krabby Patty Maker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Lilita+One&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -24,7 +24,7 @@ body { margin: 0; }
 .sitenav nav { min-width: 0; max-width: 100%; }
 @media (max-width: 700px) { .sitenav nav { flex: 1 1 100%; } .sitenav ul { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; } }
 @media print { .sitenav { display: none; } }
-</style><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><i aria-hidden="true"></i>Krabby Patty Maker</a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html" aria-current="page">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html">Gems of Wisdom</a></li></ul></nav></div></header>
+</style><link rel="stylesheet" href="assets/theme.css"><header class="sitenav"><div class="sitenav-in"><a class="brand" href="index.html"><img src="files/deco/logo.webp" alt="Krabby Patty Maker, home" width="70" height="44"></a><nav aria-label="Report sections"><ul><li><a class="l" href="description.html">Description</a></li><li><a class="l" href="schematic.html">Schematic</a></li><li><a class="l" href="drawings.html" aria-current="page">Drawings</a></li><li><a class="l" href="bom.html">BOM</a></li><li><a class="l" href="state-diagrams.html">State diagrams</a></li><li><a class="l" href="pseudocode.html">Pseudocode</a></li><li><a class="l" href="code.html">Code</a></li><li><a class="l" href="gems.html">Gems of Wisdom</a></li></ul></nav></div></header>
 <main class="page">
 <article class="wide"><p class="eyebrow">Mechanical</p><h1>Drawings</h1>
 <p class="lede dr-lede">The enclosure in 3D, plus two drawing sheets.</p>
@@ -34,7 +34,7 @@ body { margin: 0; }
 <ul class="dr-hint" aria-label="Viewer controls"><li><kbd>Drag</kbd>rotate</li><li><kbd>Scroll</kbd> / <kbd>pinch</kbd>zoom</li><li><kbd>Right-drag</kbd> / <kbd>two fingers</kbd>pan</li></ul>
 <div class="cad-tabs" role="tablist" aria-label="Model"><button type="button" class="cad-tab" role="tab" aria-selected="true" data-src="files/cad/enclosure.stl" data-label="enclosure" data-color="#b0855c">Enclosure</button><button type="button" class="cad-tab" role="tab" aria-selected="false" data-src="files/cad/tokens.stl" data-label="four ingredient tokens" data-color="#e9b52f">Ingredient tokens</button><button type="button" class="cad-tab" role="tab" aria-selected="false" data-src="files/cad/heat-knob.stl" data-label="heat knob" data-color="#4a5568">Heat knob</button><button type="button" class="cad-tab" role="tab" aria-selected="false" data-src="files/cad/l-bracket.stl" data-label="3D-printed L bracket" data-color="#9aa6b8">L bracket</button></div>
 <div class="cad-stage"><p class="cad-status" aria-live="polite">The 3D viewer loads with JavaScript. The drawings below show the same enclosure.</p></div>
-<div class="cad-bar"><span class="cad-dims"></span><span class="cad-actions"><button type="button" class="btn cad-spin" aria-pressed="false">↻ Rotate</button><button type="button" class="btn cad-reset">Reset view</button><a class="btn cad-download" href="files/cad/enclosure.stl" download>Download Enclosure (STL)</a></span></div>
+<div class="cad-bar"><span class="cad-dims"></span><span class="cad-actions"><button type="button" class="btn cad-spin">↻ Rotate 360°</button><button type="button" class="btn cad-reset">Reset view</button><a class="btn cad-download" href="files/cad/enclosure.stl" download>Download Enclosure (STL)</a></span></div>
 </section>
 <h2 id="dimensioned">Dimensioned drawing</h2>
 <ul class="dr-tags"><li>Master build</li><li>1:7 scale</li><li>C size</li><li>6 views</li></ul>

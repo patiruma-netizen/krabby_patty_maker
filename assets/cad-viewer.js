@@ -42,7 +42,9 @@ function init(root) {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.12;
-  controls.autoRotateSpeed = 1.2;
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  const SPIN_MS = 6000, SPIN_FRAME_MS = 33, UP = new THREE.Vector3(0, 1, 0);
+  let spin = null;                            // { start, done } while a one-turn rotation runs
 
   const loader = new STLLoader();
   const cache = {};
@@ -50,14 +52,30 @@ function init(root) {
 
   // Render only on demand, and never while the viewer is off-screen or the tab is hidden,
   // so a spinning model can't slow down the rest of the page.
-  let onScreen = true;
+  let onScreen = true, lastSpinFrame = 0;
   function render() { renderer.render(scene, camera); }
-  function loop() {
+  // One full turn around the model, eased in and out; the camera orbits the target.
+  function spinStep(now) {
+    const t = Math.min(1, (now - spin.start) / SPIN_MS);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const offset = camera.position.clone().sub(controls.target).applyAxisAngle(UP, (e - spin.done) * 2 * Math.PI);
+    spin.done = e;
+    camera.position.copy(controls.target).add(offset);
+    camera.lookAt(controls.target);
+    if (t >= 1) endSpin();
+  }
+  function loop(now) {
     frame = null;
     if (!onScreen || document.hidden) return;
+    if (spin) {
+      // spinning: 30 fps is plenty and leaves the rest of the page responsive
+      if (now - lastSpinFrame < SPIN_FRAME_MS) { frame = requestAnimationFrame(loop); return; }
+      lastSpinFrame = now;
+      spinStep(now);
+    }
     const moving = controls.update();
     render();
-    if (moving || controls.autoRotate) frame = requestAnimationFrame(loop);
+    if (moving || spin) frame = requestAnimationFrame(loop);
   }
   function kick() { if (!frame && onScreen && !document.hidden) frame = requestAnimationFrame(loop); }
   new IntersectionObserver(es => { onScreen = es[0].isIntersecting; kick(); }).observe(stage);
@@ -133,17 +151,31 @@ function init(root) {
     if (!home) return;
     camera.position.copy(home.pos); controls.target.set(0, 0, 0); controls.update(); kick();
   });
-  // Rotation is off by default; the button turns it on and off.
-  function setSpin(on) {
-    controls.autoRotate = on;
-    spinBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    spinBtn.textContent = on ? "■ Stop" : "↻ Rotate";
+  // Each click turns the model once (360°), then rendering stops again.
+  function startSpin() {
+    if (spin || !mesh) return;
+    spin = { start: performance.now(), done: 0 };
+    lastSpinFrame = 0;
+    renderer.setPixelRatio(1);                 // lighter frames while it turns
+    resize();
+    spinBtn.disabled = true;
+    spinBtn.textContent = "↻ Rotating…";
     kick();
   }
-  spinBtn.addEventListener("click", () => setSpin(!controls.autoRotate));
-  setSpin(false);
-  // stop spinning as soon as the viewer is touched
-  renderer.domElement.addEventListener("pointerdown", () => { if (controls.autoRotate) setSpin(false); });
+  function endSpin() {
+    if (!spin) return;
+    spin = null;
+    renderer.setPixelRatio(DPR);
+    resize();
+    spinBtn.disabled = false;
+    spinBtn.textContent = "↻ Rotate 360°";
+    kick();                                    // one sharp frame at full resolution
+  }
+  spinBtn.addEventListener("click", startSpin);
+  spinBtn.removeAttribute("aria-pressed");
+  spinBtn.textContent = "↻ Rotate 360°";
+  // dragging the model cancels a turn in progress
+  renderer.domElement.addEventListener("pointerdown", endSpin);
   resize();
   show(tabs[0]);
 }

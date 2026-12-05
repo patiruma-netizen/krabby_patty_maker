@@ -1,0 +1,73 @@
+/* Krabby Patty theme, layered on top of every page's own styles.
+   Ocean-blue frame (nav + footer) with flower outlines, sand background with bubbles,
+   bubbly headings, sponge-yellow and Krusty-red accents. Content cards, tables,
+   diagrams and code keep their plain surfaces for readability. */
+
+:root {
+  --bg: #fbf6e9; --surface: #ffffff; --ink: #15294a; --muted: #566985; --line: #dcdfe6; --edge: #3a5274;
+  --panel: #fdfbf5; --accent: #0a6496; --accent-soft: #fff1a8; --bar: #0a6496;
+  --ocean-1: #0a5a8c; --ocean-2: #149fc6; --sponge: #ffd23f; --krusty: #c62828;
+  --font-fun: "Lilita One", "IBM Plex Sans", system-ui, sans-serif;
+  --bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260'%3E%3Cg fill='none' stroke='%230a6496' stroke-opacity='.10' stroke-width='1.5'%3E%3Ccircle cx='30' cy='40' r='9'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='160' cy='90' r='14'/%3E%3Ccircle cx='182' cy='62' r='5'/%3E%3Ccircle cx='90' cy='200' r='7'/%3E%3Ccircle cx='104' cy='180' r='3'/%3E%3Ccircle cx='200' cy='225' r='10'/%3E%3C/g%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #071a2c; --surface: #0e2540; --ink: #e3eef8; --muted: #93abc4; --line: #1f3e60; --edge: #a9c3db;
+    --panel: #10294a; --accent: #5cc6ef; --accent-soft: #3a3311; --bar: #2f9fd4;
+    --ocean-1: #04304f; --ocean-2: #0a5f86; --sponge: #ffd23f; --krusty: #ff6b5e;
+    --bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260'%3E%3Cg fill='none' stroke='%235cc6ef' stroke-opacity='.10' stroke-width='1.5'%3E%3Ccircle cx='30' cy='40' r='9'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='160' cy='90' r='14'/%3E%3Ccircle cx='182' cy='62' r='5'/%3E%3Ccircle cx='90' cy='200' r='7'/%3E%3Ccircle cx='104' cy='180' r='3'/%3E%3Ccircle cx='200' cy='225' r='10'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #071a2c; --surface: #0e2540; --ink: #e3eef8; --muted: #93abc4; --line: #1f3e60; --edge: #a9c3db;
+  --panel: #10294a; --accent: #5cc6ef; --accent-soft: #3a3311; --bar: #2f9fd4;
+  --ocean-1: #04304f; --ocean-2: #0a5f86; --sponge: #ffd23f; --krusty: #ff6b5e;
+  --bubbles: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260'%3E%3Cg fill='none' stroke='%235cc6ef' stroke-opacity='.10' stroke-width='1.5'%3E%3Ccircle cx='30' cy='40' r='9'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='160' cy='90' r='14'/%3E%3Ccircle cx='182' cy='62' r='5'/%3E%3Ccircle cx='90' cy='200' r='7'/%3E%3Ccircle cx='104' cy='180' r='3'/%3E%3Ccircle cx='200' cy='225' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+body { background-color: var(--bg); background-image: var(--bubbles); background-attachment: fixed; }
+
+/* ---- nav: ocean band, flower outlines, wavy bottom edge, logo ---- */
+.sitenav { position: relative; z-index: 5; background: linear-gradient(180deg, var(--ocean-1), var(--ocean-2)); border-bottom: 0; margin-bottom: 12px; }
+.sitenav::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'%3E%3Cg transform='translate%2840 32%29'%3E%3Cpath d='M0.0 -15.0 L0.5 -15.0 L0.9 -14.9 L1.4 -14.8 L1.9 -14.7 L2.3 -14.5 L2.7 -14.3 L3.1 -14.1 L3.5 -13.8 L3.9 -13.5 L4.3 -13.1 L4.6 -12.8 L4.9 -12.3 L5.2 -11.9 L5.4 -11.4 L5.6 -10.9 L5.7 -10.4 L5.8 -9.8 L5.8 -9.1 L5.7 -8.3 L5.1 -7.0 L6.2 -8.0 L6.9 -8.3 L7.5 -8.5 L8.1 -8.6 L8.7 -8.7 L9.2 -8.6 L9.7 -8.6 L10.2 -8.5 L10.7 -8.3 L11.2 -8.1 L11.6 -7.9 L12.0 -7.6 L12.4 -7.3 L12.8 -7.0 L13.1 -6.7 L13.4 -6.3 L13.7 -5.9 L13.9 -5.5 L14.1 -5.1 L14.3 -4.6 L14.4 -4.2 L14.5 -3.7 L14.5 -3.2 L14.6 -2.8 L14.5 -2.3 L14.5 -1.8 L14.4 -1.4 L14.2 -0.9 L14.0 -0.4 L13.8 0.0 L13.6 0.4 L13.3 0.8 L12.9 1.2 L12.5 1.6 L12.1 1.9 L11.6 2.2 L11.1 2.5 L10.4 2.7 L9.7 2.8 L8.3 2.7 L9.5 3.4 L10.0 4.0 L10.4 4.5 L10.7 5.0 L10.9 5.6 L11.1 6.1 L11.2 6.6 L11.2 7.1 L11.2 7.6 L11.2 8.1 L11.1 8.6 L11.0 9.1 L10.8 9.5 L10.6 10.0 L10.4 10.4 L10.1 10.8 L9.9 11.2 L9.5 11.5 L9.2 11.8 L8.8 12.1 L8.4 12.4 L8.0 12.6 L7.6 12.8 L7.1 13.0 L6.7 13.1 L6.2 13.2 L5.7 13.2 L5.2 13.2 L4.8 13.2 L4.3 13.1 L3.8 13.0 L3.3 12.9 L2.8 12.7 L2.4 12.4 L1.9 12.1 L1.5 11.7 L1.1 11.3 L0.7 10.7 L0.3 10.1 L0.0 8.7 L-0.3 10.1 L-0.7 10.7 L-1.1 11.3 L-1.5 11.7 L-1.9 12.1 L-2.4 12.4 L-2.8 12.7 L-3.3 12.9 L-3.8 13.0 L-4.3 13.1 L-4.8 13.2 L-5.2 13.2 L-5.7 13.2 L-6.2 13.2 L-6.7 13.1 L-7.1 13.0 L-7.6 12.8 L-8.0 12.6 L-8.4 12.4 L-8.8 12.1 L-9.2 11.8 L-9.5 11.5 L-9.9 11.2 L-10.1 10.8 L-10.4 10.4 L-10.6 10.0 L-10.8 9.5 L-11.0 9.1 L-11.1 8.6 L-11.2 8.1 L-11.2 7.6 L-11.2 7.1 L-11.2 6.6 L-11.1 6.1 L-10.9 5.6 L-10.7 5.0 L-10.4 4.5 L-10.0 4.0 L-9.5 3.4 L-8.3 2.7 L-9.7 2.8 L-10.4 2.7 L-11.1 2.5 L-11.6 2.2 L-12.1 1.9 L-12.5 1.6 L-12.9 1.2 L-13.3 0.8 L-13.6 0.4 L-13.8 0.0 L-14.0 -0.4 L-14.2 -0.9 L-14.4 -1.4 L-14.5 -1.8 L-14.5 -2.3 L-14.6 -2.8 L-14.5 -3.2 L-14.5 -3.7 L-14.4 -4.2 L-14.3 -4.6 L-14.1 -5.1 L-13.9 -5.5 L-13.7 -5.9 L-13.4 -6.3 L-13.1 -6.7 L-12.8 -7.0 L-12.4 -7.3 L-12.0 -7.6 L-11.6 -7.9 L-11.2 -8.1 L-10.7 -8.3 L-10.2 -8.5 L-9.7 -8.6 L-9.2 -8.6 L-8.7 -8.7 L-8.1 -8.6 L-7.5 -8.5 L-6.9 -8.3 L-6.2 -8.0 L-5.1 -7.0 L-5.7 -8.3 L-5.8 -9.1 L-5.8 -9.8 L-5.7 -10.4 L-5.6 -10.9 L-5.4 -11.4 L-5.2 -11.9 L-4.9 -12.3 L-4.6 -12.8 L-4.3 -13.1 L-3.9 -13.5 L-3.5 -13.8 L-3.1 -14.1 L-2.7 -14.3 L-2.3 -14.5 L-1.9 -14.7 L-1.4 -14.8 L-0.9 -14.9 L-0.5 -15.0Z'/%3E%3Ccircle r='4'/%3E%3C/g%3E%3Cg transform='translate%28150 60%29 rotate%2820%29 scale%28.72%29'%3E%3Cpath d='M0.0 -15.0 L0.5 -15.0 L0.9 -14.9 L1.4 -14.8 L1.9 -14.7 L2.3 -14.5 L2.7 -14.3 L3.1 -14.1 L3.5 -13.8 L3.9 -13.5 L4.3 -13.1 L4.6 -12.8 L4.9 -12.3 L5.2 -11.9 L5.4 -11.4 L5.6 -10.9 L5.7 -10.4 L5.8 -9.8 L5.8 -9.1 L5.7 -8.3 L5.1 -7.0 L6.2 -8.0 L6.9 -8.3 L7.5 -8.5 L8.1 -8.6 L8.7 -8.7 L9.2 -8.6 L9.7 -8.6 L10.2 -8.5 L10.7 -8.3 L11.2 -8.1 L11.6 -7.9 L12.0 -7.6 L12.4 -7.3 L12.8 -7.0 L13.1 -6.7 L13.4 -6.3 L13.7 -5.9 L13.9 -5.5 L14.1 -5.1 L14.3 -4.6 L14.4 -4.2 L14.5 -3.7 L14.5 -3.2 L14.6 -2.8 L14.5 -2.3 L14.5 -1.8 L14.4 -1.4 L14.2 -0.9 L14.0 -0.4 L13.8 0.0 L13.6 0.4 L13.3 0.8 L12.9 1.2 L12.5 1.6 L12.1 1.9 L11.6 2.2 L11.1 2.5 L10.4 2.7 L9.7 2.8 L8.3 2.7 L9.5 3.4 L10.0 4.0 L10.4 4.5 L10.7 5.0 L10.9 5.6 L11.1 6.1 L11.2 6.6 L11.2 7.1 L11.2 7.6 L11.2 8.1 L11.1 8.6 L11.0 9.1 L10.8 9.5 L10.6 10.0 L10.4 10.4 L10.1 10.8 L9.9 11.2 L9.5 11.5 L9.2 11.8 L8.8 12.1 L8.4 12.4 L8.0 12.6 L7.6 12.8 L7.1 13.0 L6.7 13.1 L6.2 13.2 L5.7 13.2 L5.2 13.2 L4.8 13.2 L4.3 13.1 L3.8 13.0 L3.3 12.9 L2.8 12.7 L2.4 12.4 L1.9 12.1 L1.5 11.7 L1.1 11.3 L0.7 10.7 L0.3 10.1 L0.0 8.7 L-0.3 10.1 L-0.7 10.7 L-1.1 11.3 L-1.5 11.7 L-1.9 12.1 L-2.4 12.4 L-2.8 12.7 L-3.3 12.9 L-3.8 13.0 L-4.3 13.1 L-4.8 13.2 L-5.2 13.2 L-5.7 13.2 L-6.2 13.2 L-6.7 13.1 L-7.1 13.0 L-7.6 12.8 L-8.0 12.6 L-8.4 12.4 L-8.8 12.1 L-9.2 11.8 L-9.5 11.5 L-9.9 11.2 L-10.1 10.8 L-10.4 10.4 L-10.6 10.0 L-10.8 9.5 L-11.0 9.1 L-11.1 8.6 L-11.2 8.1 L-11.2 7.6 L-11.2 7.1 L-11.2 6.6 L-11.1 6.1 L-10.9 5.6 L-10.7 5.0 L-10.4 4.5 L-10.0 4.0 L-9.5 3.4 L-8.3 2.7 L-9.7 2.8 L-10.4 2.7 L-11.1 2.5 L-11.6 2.2 L-12.1 1.9 L-12.5 1.6 L-12.9 1.2 L-13.3 0.8 L-13.6 0.4 L-13.8 0.0 L-14.0 -0.4 L-14.2 -0.9 L-14.4 -1.4 L-14.5 -1.8 L-14.5 -2.3 L-14.6 -2.8 L-14.5 -3.2 L-14.5 -3.7 L-14.4 -4.2 L-14.3 -4.6 L-14.1 -5.1 L-13.9 -5.5 L-13.7 -5.9 L-13.4 -6.3 L-13.1 -6.7 L-12.8 -7.0 L-12.4 -7.3 L-12.0 -7.6 L-11.6 -7.9 L-11.2 -8.1 L-10.7 -8.3 L-10.2 -8.5 L-9.7 -8.6 L-9.2 -8.6 L-8.7 -8.7 L-8.1 -8.6 L-7.5 -8.5 L-6.9 -8.3 L-6.2 -8.0 L-5.1 -7.0 L-5.7 -8.3 L-5.8 -9.1 L-5.8 -9.8 L-5.7 -10.4 L-5.6 -10.9 L-5.4 -11.4 L-5.2 -11.9 L-4.9 -12.3 L-4.6 -12.8 L-4.3 -13.1 L-3.9 -13.5 L-3.5 -13.8 L-3.1 -14.1 L-2.7 -14.3 L-2.3 -14.5 L-1.9 -14.7 L-1.4 -14.8 L-0.9 -14.9 L-0.5 -15.0Z'/%3E%3Ccircle r='4'/%3E%3C/g%3E%3Cg transform='translate%28226 24%29 rotate%28-15%29 scale%28.52%29'%3E%3Cpath d='M0.0 -15.0 L0.5 -15.0 L0.9 -14.9 L1.4 -14.8 L1.9 -14.7 L2.3 -14.5 L2.7 -14.3 L3.1 -14.1 L3.5 -13.8 L3.9 -13.5 L4.3 -13.1 L4.6 -12.8 L4.9 -12.3 L5.2 -11.9 L5.4 -11.4 L5.6 -10.9 L5.7 -10.4 L5.8 -9.8 L5.8 -9.1 L5.7 -8.3 L5.1 -7.0 L6.2 -8.0 L6.9 -8.3 L7.5 -8.5 L8.1 -8.6 L8.7 -8.7 L9.2 -8.6 L9.7 -8.6 L10.2 -8.5 L10.7 -8.3 L11.2 -8.1 L11.6 -7.9 L12.0 -7.6 L12.4 -7.3 L12.8 -7.0 L13.1 -6.7 L13.4 -6.3 L13.7 -5.9 L13.9 -5.5 L14.1 -5.1 L14.3 -4.6 L14.4 -4.2 L14.5 -3.7 L14.5 -3.2 L14.6 -2.8 L14.5 -2.3 L14.5 -1.8 L14.4 -1.4 L14.2 -0.9 L14.0 -0.4 L13.8 0.0 L13.6 0.4 L13.3 0.8 L12.9 1.2 L12.5 1.6 L12.1 1.9 L11.6 2.2 L11.1 2.5 L10.4 2.7 L9.7 2.8 L8.3 2.7 L9.5 3.4 L10.0 4.0 L10.4 4.5 L10.7 5.0 L10.9 5.6 L11.1 6.1 L11.2 6.6 L11.2 7.1 L11.2 7.6 L11.2 8.1 L11.1 8.6 L11.0 9.1 L10.8 9.5 L10.6 10.0 L10.4 10.4 L10.1 10.8 L9.9 11.2 L9.5 11.5 L9.2 11.8 L8.8 12.1 L8.4 12.4 L8.0 12.6 L7.6 12.8 L7.1 13.0 L6.7 13.1 L6.2 13.2 L5.7 13.2 L5.2 13.2 L4.8 13.2 L4.3 13.1 L3.8 13.0 L3.3 12.9 L2.8 12.7 L2.4 12.4 L1.9 12.1 L1.5 11.7 L1.1 11.3 L0.7 10.7 L0.3 10.1 L0.0 8.7 L-0.3 10.1 L-0.7 10.7 L-1.1 11.3 L-1.5 11.7 L-1.9 12.1 L-2.4 12.4 L-2.8 12.7 L-3.3 12.9 L-3.8 13.0 L-4.3 13.1 L-4.8 13.2 L-5.2 13.2 L-5.7 13.2 L-6.2 13.2 L-6.7 13.1 L-7.1 13.0 L-7.6 12.8 L-8.0 12.6 L-8.4 12.4 L-8.8 12.1 L-9.2 11.8 L-9.5 11.5 L-9.9 11.2 L-10.1 10.8 L-10.4 10.4 L-10.6 10.0 L-10.8 9.5 L-11.0 9.1 L-11.1 8.6 L-11.2 8.1 L-11.2 7.6 L-11.2 7.1 L-11.2 6.6 L-11.1 6.1 L-10.9 5.6 L-10.7 5.0 L-10.4 4.5 L-10.0 4.0 L-9.5 3.4 L-8.3 2.7 L-9.7 2.8 L-10.4 2.7 L-11.1 2.5 L-11.6 2.2 L-12.1 1.9 L-12.5 1.6 L-12.9 1.2 L-13.3 0.8 L-13.6 0.4 L-13.8 0.0 L-14.0 -0.4 L-14.2 -0.9 L-14.4 -1.4 L-14.5 -1.8 L-14.5 -2.3 L-14.6 -2.8 L-14.5 -3.2 L-14.5 -3.7 L-14.4 -4.2 L-14.3 -4.6 L-14.1 -5.1 L-13.9 -5.5 L-13.7 -5.9 L-13.4 -6.3 L-13.1 -6.7 L-12.8 -7.0 L-12.4 -7.3 L-12.0 -7.6 L-11.6 -7.9 L-11.2 -8.1 L-10.7 -8.3 L-10.2 -8.5 L-9.7 -8.6 L-9.2 -8.6 L-8.7 -8.7 L-8.1 -8.6 L-7.5 -8.5 L-6.9 -8.3 L-6.2 -8.0 L-5.1 -7.0 L-5.7 -8.3 L-5.8 -9.1 L-5.8 -9.8 L-5.7 -10.4 L-5.6 -10.9 L-5.4 -11.4 L-5.2 -11.9 L-4.9 -12.3 L-4.6 -12.8 L-4.3 -13.1 L-3.9 -13.5 L-3.5 -13.8 L-3.1 -14.1 L-2.7 -14.3 L-2.3 -14.5 L-1.9 -14.7 L-1.4 -14.8 L-0.9 -14.9 L-0.5 -15.0Z'/%3E%3Ccircle r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 90px;
+}
+.sitenav::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -11px; height: 12px; pointer-events: none; background: var(--ocean-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h48v2c-8 0-8 8-16 8S24 2 24 2s-4 8-12 8S0 2 0 2z'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 12px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12'%3E%3Cpath d='M0 0h48v2c-8 0-8 8-16 8S24 2 24 2s-4 8-12 8S0 2 0 2z'/%3E%3C/svg%3E") repeat-x 0 0 / 48px 12px;
+}
+.sitenav-in { position: relative; z-index: 1; padding-top: 8px; padding-bottom: 8px; }
+.sitenav .brand { color: #fff; }
+.sitenav .brand img { display: block; height: 44px; width: auto; filter: drop-shadow(0 2px 3px rgba(0, 20, 40, .35)); }
+.sitenav .brand:hover img { transform: rotate(-3deg) scale(1.04); }
+@media (prefers-reduced-motion: no-preference) { .sitenav .brand img { transition: transform .15s ease-out; } }
+.sitenav a.l { color: rgba(255, 255, 255, .88); font-weight: 500; }
+.sitenav a.l:hover { color: #fff; background: rgba(255, 255, 255, .16); }
+.sitenav a.l[aria-current="page"] { color: #fff; font-weight: 600; box-shadow: inset 0 -3px 0 var(--sponge); background: rgba(255, 255, 255, .10); }
+.sitenav a.l:focus-visible, .sitenav .brand:focus-visible { outline: 2px solid var(--sponge); outline-offset: 2px; }
+
+/* ---- headings: bubbly font, sponge-yellow underline on page titles ---- */
+h1 { font-family: var(--font-fun); font-weight: 400; letter-spacing: .005em; text-decoration: underline; text-decoration-color: var(--sponge);
+  text-decoration-thickness: .14em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.home-h, .svc-head h2, #arch-h, .prio h3 { font-family: var(--font-fun); font-weight: 400; letter-spacing: .01em; }
+.home-h { border-left-color: var(--krusty); }
+.eyebrow { color: var(--krusty); }
+
+/* ---- footer: ocean band ---- */
+.foot { background: linear-gradient(180deg, var(--ocean-2), var(--ocean-1)); border-top: 0; color: rgba(255, 255, 255, .85); margin-top: 24px; }
+.foot a { color: #fff; }
+
+@media print {
+  body { background-image: none; }
+  .sitenav::before, .sitenav::after { display: none; }
+  .foot { background: none; color: inherit; }
+}
+@media (forced-colors: active) {
+  .sitenav, .foot { background: Canvas; }
+  .sitenav::before, .sitenav::after { display: none; }
+}
