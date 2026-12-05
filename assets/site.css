@@ -36,6 +36,10 @@ h2 { font-size: 21px; line-height: 1.3; margin: 34px 0 10px; text-wrap: balance;
 .hero-fig { margin: 0; justify-self: center; width: 100%; max-width: 460px; }
 .hero-fig img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .hero-fig figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); text-align: center; }
+.hero-view { display: flex; justify-content: center; gap: 4px; margin: 0 0 8px; }
+.hero-view button { font: inherit; font-size: 13.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 13px; cursor: pointer; }
+.hero-view button:hover { color: var(--ink); border-color: var(--edge); }
+.hero-view button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .hero-fig { max-width: 420px; } }
 .lede { font-size: clamp(17px, 2.2vw, 19px); max-width: 68ch; margin: 0 0 26px; }
 .facts { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; }
@@ -211,43 +215,94 @@ table.bom-full { min-width: 1100px; }
 @media (max-width: 820px) { .gf-wrap { grid-template-columns: minmax(0, 1fr); } }
 .gf-fig { margin: 0; }
 .gf-fig figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 4px; }
-.gf-svg { display: block; width: 100%; height: auto; max-width: 520px; margin: 0 auto; }
-.gf-svg .gf-body { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
-.gf-svg .gf-screen { fill: #140b08; stroke: var(--edge); stroke-width: 1.5; }
-.gf-svg .gf-msg { font: 600 27px var(--font-mono); fill: #ff6a3d; letter-spacing: 1px; }
-.gf-svg .lbl { font: 500 11px var(--font-sans); fill: var(--muted); }
-.gf-dial .face { fill: var(--surface); stroke: var(--edge); stroke-width: 1.5; }
-.gf-dial .ticks line { stroke: var(--muted); stroke-width: 1.2; }
-.gf-dial .needle { stroke-width: 3.2; stroke-linecap: round; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
-.gf-dial.cur .needle { stroke: var(--ink); }
-.gf-dial.tgt .needle { stroke: var(--accent); }
-.gf-dial.clk .needle { stroke: var(--muted); }
-.gf-dial .hub { fill: var(--edge); }
-.gf-svg.slow .gf-dial.cur .needle, .gf-svg.slow #gf-knob .rot { transition-duration: 1.8s; }
-.gf-led .bulb { fill: var(--line); stroke: var(--edge); stroke-width: 1; transition: fill .25s; }
-.gf-led .glow { fill: #ffb020; opacity: 0; transition: opacity .25s; }
-.gf-led.on .bulb { fill: #ffb020; }
-.gf-led.on .glow { opacity: .35; }
-.gf-led .slot { fill: #1f2733; stroke: var(--edge); stroke-width: 1.2; }
-.gf-btn .ring, .gf-knob .ring { fill: var(--surface); stroke: var(--edge); stroke-width: 1.2; }
-#gf-start .cap { fill: #d9342b; stroke: #8f1d17; stroke-width: 1.2; }
-#gf-season .cap { fill: #c9a46b; stroke: #7a5a2c; stroke-width: 1.2; transition: transform .12s; transform-box: fill-box; transform-origin: center; }
-#gf-season.down .cap { transform: scale(.86); }
-#gf-knob .rot { transition: transform .7s cubic-bezier(.3,.7,.3,1); }
-#gf-knob .cap { fill: #4a5568; stroke: #2d3442; stroke-width: 1.2; }
-#gf-knob .ptr { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
-.gf-slide .ramp { fill: var(--surface); stroke: var(--edge); stroke-width: 1.2; }
-.gf-slide .chute { fill: var(--line); stroke: var(--edge); stroke-width: 1.2; }
+.gf-ver { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.gf-ver button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px dashed var(--edge); border-radius: 999px; padding: 2px 11px; cursor: pointer; }
+.gf-ver button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-style: solid; }
+.gf-svg { display: block; width: 100%; height: auto; max-width: 470px; margin: 0 auto; }
+.gf-svg[hidden] { display: none; }
+/* cabinet */
+.gf-svg .wood { fill: #b98259; stroke: #6d4428; stroke-width: 1.5; stroke-linejoin: round; }
+.gf-svg .bay { fill: #a87350; stroke: #6d4428; stroke-width: 1.5; }
+.gf-svg .bay-side { fill: #8f5f40; }
+.gf-svg .bay-floor { fill: #c28d64; }
+.gf-svg .screw { fill: #d8d8d8; stroke: #777; stroke-width: .6; }
+.gf-svg .pine .fruit { fill: #f6d21c; stroke: #a88600; stroke-width: 1.4; }
+.gf-svg .pine .leaf { fill: #f6d21c; stroke: #a88600; stroke-width: 1.2; stroke-linejoin: round; }
+.gf-svg .pine .hatch { stroke: #c9a400; stroke-width: 1; fill: none; }
+.gf-svg .pine .door { fill: #c9a400; }
+/* display */
+.gf-svg .gf-screen { fill: #160806; stroke: #3b2a20; stroke-width: 3; }
+.gf-svg .gf-msg { font: 700 34px var(--font-mono); fill: #ff6a48; letter-spacing: 1px; }
+/* LEDs, openings */
+.gf-led .bulb { fill: #8d1c14; stroke: #4c0d08; stroke-width: 1; transition: fill .25s; }
+.gf-led .glow { fill: #ff3b22; opacity: 0; transition: opacity .25s; }
+.gf-led.on .bulb { fill: #ff5a3c; }
+.gf-led.on .glow { opacity: .45; }
+.gf-tok .hole { fill: #2a1a10; stroke: #5a381f; stroke-width: 1.5; }
+.gf-tok .slit { fill: #2a1a10; }
+.gf-tok .tlbl { font: 600 8.5px var(--font-sans); fill: #e9d3bd; letter-spacing: .02em; pointer-events: none; }
+/* treat slide */
+.gf-slide .mouth { fill: #2a1a10; stroke: #5a381f; stroke-width: 1.5; }
+.gf-slide .ramp { fill: #f4f1ea; }
+.gf-slide .ramp-edge { stroke: #c9c3b6; stroke-width: 3; fill: none; }
 .gf-slide .gummy { opacity: 0; }
-.gf-slide .gummy .bun { fill: #e7a33e; }
+.gf-slide .gummy .bun { fill: #e7a33e; stroke: #9a5f12; stroke-width: .8; }
 .gf-slide .gummy .meat { fill: #6b3b1f; }
-.gf-slide.go .gummy { opacity: 1; transform: translate(40px, 22px); transition: transform 1.1s ease-in, opacity .2s; }
-.gf-focus { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 4; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+.gf-slide.go .gummy { opacity: 1; transform: translate(126px, 86px); transition: transform 1.1s ease-in, opacity .2s; }
+/* dials */
+.gf-dial .needle { stroke: #d6262b; stroke-width: 4; stroke-linecap: round; transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.gf-dial .horn { fill: #1d1d20; }
+.gf-dial .hub { fill: #cfcfcf; }
+.gf-svg.slow .gf-dial.cur .needle, .gf-svg.slow .gf-knob .rot { transition-duration: 1.8s; }
+.vdial .arc-bg { fill: none; stroke: #fff; stroke-width: 13; stroke-linecap: round; }
+.vdial .arc-k { fill: none; stroke: #111; stroke-width: 3.5; }
+.vdial .arc-h { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.vdial .tk line { stroke: #111; stroke-width: 2.4; }
+/* seasoning shaker */
+.gf-season .cap { transition: transform .12s; transform-box: fill-box; transform-origin: center; }
+.gf-season.down .cap { transform: scale(.88); }
+.gf-season .lid, .gf-season .jar { fill: #c89568; stroke: #6d4428; stroke-width: 1.3; }
+.gf-season .jar-ln { stroke: #8a5a37; stroke-width: 1.4; }
+.gf-season .tape { fill: #4da3e8; }
+.gf-season .eng { font: 700 7px var(--font-sans); fill: #6d4428; letter-spacing: .06em; }
+/* pan */
+.gf-svg .pan-body { fill: #e9bd17; stroke: #9a7a00; stroke-width: 1.2; }
+.gf-svg .pan-top { fill: #f7d23a; stroke: #9a7a00; stroke-width: 1.2; }
+.gf-svg .handle { fill: #e9bd17; stroke: #9a7a00; stroke-width: 1.2; }
+.gf-svg .tokn { fill: #ffe45c; stroke: #a88600; stroke-width: .8; }
+.gf-svg .vburner path { fill: #9eb3c8; stroke: #4f6378; stroke-width: 1.2; }
+.gf-svg .vburner ellipse { fill: none; stroke: #2f7bff; stroke-width: 2.5; }
+/* start button, heat knob */
+.gf-btn .ring { fill: #1a1a1a; }
+.gf-btn .cap { fill: #1f9d4c; stroke: #0b5a27; stroke-width: 1.2; }
+.gf-btn .shine { fill: #7fe0a0; opacity: .7; }
+.gf-knob .ring { fill: #3a3a3d; stroke: #1a1a1a; stroke-width: 1.2; }
+.gf-knob .rot { transition: transform .7s cubic-bezier(.3,.7,.3,1); }
+.gf-knob .cap { fill: #1c1c1e; stroke: #000; stroke-width: 1.2; }
+.gf-knob .ptr { stroke: #f2f2f2; stroke-width: 3; stroke-linecap: round; }
+/* vector-version stickers (B) */
+.gf-vb text { font-family: "Chewy", "Comic Sans MS", var(--font-sans); }
+.gf-vb .blob { fill: #59c8ea; stroke: #1b6fb5; stroke-width: 3; }
+.gf-vb .fl ellipse, .gf-vb .fl circle { fill: none; stroke: #c8f0ff; stroke-width: 1.2; }
+.gf-vb .kp { font-size: 29px; fill: #ffe22b; stroke: #3d5e12; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+.gf-vb .maker-bg { fill: #1d4f9c; stroke: #fff; stroke-width: 2; }
+.gf-vb .maker { font-size: 22px; fill: #fff; letter-spacing: .04em; }
+.gf-vb .vsticker rect { fill: #fff; }
+.gf-vb .yel { fill: #ffe22b; stroke: #5d5a10; stroke-width: 3.5; paint-order: stroke; stroke-linejoin: round; }
+.gf-vb .pill { fill: #fff; }
+.gf-vb .ttl { font-size: 21px; fill: #111; }
+.gf-vb .sml { font-size: 11px; fill: #111; }
+.gf-vb .lo { font-size: 13px; fill: #2453d6; }
+.gf-vb .hi { font-size: 13px; fill: #e0262f; }
+.gf-vb .vstart .band { fill: #1d4f9c; }
+.gf-vb .vstart .wt { font-size: 14px; fill: #fff; letter-spacing: .03em; }
+.gf-vb .vstart .arrow { fill: #fff; stroke: #1d4f9c; stroke-width: 1; }
+.gf-focus { fill: none; stroke: #00e0ff; stroke-width: 3; stroke-dasharray: 6 4; pointer-events: none; transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
   .gf-focus { animation: gf-pulse 1.4s ease-in-out infinite; }
   @keyframes gf-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: .55; } }
 }
-@media (prefers-reduced-motion: reduce) { .gf-dial .needle, #gf-knob .rot, .gf-slide.go .gummy { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gf-dial .needle, .gf-knob .rot, .gf-slide.go .gummy { transition: none; } }
 .gf:not(.js) .gf-fig, .gf:not(.js) .gf-chips, .gf:not(.js) .gf-nav, .gf:not(.js) .gf-intro { display: none; }
 .gf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .gf-step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
