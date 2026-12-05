@@ -158,7 +158,7 @@ table.bom-full { min-width: 1100px; }
 .blk-info dd { margin: 0; font-family: var(--font-mono); font-size: 13px; }
 .schzoom-fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
 .schzoom-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 14px; color: var(--muted); }
-.schzoom { display: block; width: 100%; height: auto; aspect-ratio: 297 / 210; background: #f5f4ef; border-radius: 6px; }
+.schzoom { display: block; width: 100%; height: auto; aspect-ratio: 420 / 297; background: #f5f4ef; border-radius: 6px; }
 .schzoom .hl rect { fill: rgba(194, 65, 12, 0.16); stroke: #c2410c; stroke-width: 0.55; }
 @media print {
   .sysmap .blk-info[hidden] { display: block; }
