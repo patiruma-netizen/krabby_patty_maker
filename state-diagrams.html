@@ -133,6 +133,7 @@ table.kv td:nth-child(2) { white-space: nowrap; font-weight: 600; }
 .dr-body h4 { margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .dr-body ol { margin: 0; padding-left: 22px; display: grid; gap: 5px; font-size: 13.5px; }
 .dr-body p { margin: 0; font-size: 13px; }
+.dr-code a { color: var(--accent); text-underline-offset: 2px; }
 .dr-code { font-family: var(--font-mono); font-size: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
 .dr-nav { display: flex; justify-content: space-between; gap: 8px; padding: 10px 18px 14px; border-top: 1px solid var(--line); }
 @media (prefers-reduced-motion: no-preference) { #drawer { transition: transform 0.18s ease-out; } }
@@ -867,6 +868,15 @@ let curKey = null, selId = null, fit = false;
 fit = window.matchMedia('(min-width: 1000px)').matches;
 try { const v = localStorage.getItem('ksd-fit'); if (v !== null) fit = v === '1'; } catch (e) {}
 
+function ghCode(s) {
+  let file = null;
+  return esc(s).replace(/(\b\w+\.[ch])?:(\d+)/g, (m, f, n) => {
+    if (f) file = f;
+    if (!file) return m;
+    const dir = /^ES_/.test(file) ? 'FrameworkSource/' : 'ProjectSource/';
+    return `<a href="https://github.com/patiruma-netizen/ME218A_Final_Project/blob/ce552f14e22e7718d827d720f7a6c98d7b103d0a/${dir}${file}#L${n}" target="_blank" rel="noopener">${f ? f + ':' : ':'}${n}</a>`;
+  });
+}
 function tById(key, id) { return DATA[key].trans.find(t => t.id === id); }
 function nameOf(d, k) { return d.names[k] || k; }
 
@@ -985,7 +995,7 @@ function openT(id) {
     `<dl><dt>${same ? 'In' : 'From / to'}</dt><dd>${fromTo}</dd><dt>Event</dt><dd>${esc(t.event)}</dd><dt>Guard</dt><dd>${t.guard ? esc(t.guard) : 'none'}</dd></dl>` +
     `<div><h4>Actions, in order</h4><ol>${t.actions.map(a => `<li>${esc(a)}</li>`).join('')}</ol></div>` +
     (t.notes ? `<div><h4>Notes</h4><p>${esc(t.notes)}</p></div>` : '') +
-    `<div><h4>Code</h4><div class="dr-code">ProjectSource/${esc(t.code)}</div></div>`;
+    `<div><h4>Code on GitHub ↗</h4><div class="dr-code">${ghCode(t.code)}</div></div>`;
   const i = d.trans.indexOf(t);
   document.getElementById('dr-prev').disabled = i === 0;
   document.getElementById('dr-next').disabled = i === d.trans.length - 1;
