@@ -517,3 +517,18 @@ table.bom-one[data-mode="retail"] { min-width: 1100px; }
 .gems2 p { margin: 0; color: var(--muted); font-size: 14.5px; }
 .gems2 a { color: var(--accent); text-underline-offset: 2px; }
 @media print { .gems2 li { break-inside: avoid; } }
+
+/* Watch: featured run + smaller cards */
+.watch-feature { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); margin-bottom: 28px; }
+.watch-feature .round-k { margin: 2px 0 2px; }
+.feature-h { margin: 0 0 10px; font-family: var(--font-fun, inherit); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.watch-feature .round-chips { margin-bottom: 14px; }
+.rounds-more { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; margin-bottom: 0; }
+.rounds-more .round { height: auto; flex-direction: row; align-items: stretch; }
+.watch .rounds-more video { width: auto; height: 270px; flex: none; aspect-ratio: 540 / 576; }
+.watch .rounds-more li:nth-child(2) video { aspect-ratio: 540 / 960; }
+.rounds-more figcaption { padding: 14px 16px; min-width: 0; }
+@media (max-width: 1000px) { .rounds-more { grid-template-columns: minmax(0, 640px); } }
+@media (max-width: 480px) { .watch .rounds-more video { height: 210px; } .rounds-more figcaption { padding: 10px 12px; } .rounds-more .round h3 { font-size: 20px; } }
+@media (max-width: 700px) { .watch-feature { grid-template-columns: minmax(0, 1fr); } .watch-feature video { max-width: 400px; } }
+@media (max-width: 560px) { .rounds-more li:first-child .round { flex-direction: column; } .watch .rounds-more li:first-child video { width: 100%; height: auto; } }
