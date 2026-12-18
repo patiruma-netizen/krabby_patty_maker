@@ -202,6 +202,8 @@ table.bom-full { min-width: 1100px; }
 .round-chips .good { background: color-mix(in srgb, #2e9d4a 14%, var(--surface)); border-color: color-mix(in srgb, #2e9d4a 45%, var(--line)); }
 .round-chips .good .ic { color: #2e8b45; }
 .round figcaption p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.watch-credit { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); }
+.watch-credit a { color: inherit; }
 .watch-sub { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .round-chips .score .ic { color: #ffd23f; } :root:not([data-theme="light"]) .round-chips .bad .ic { color: #ff8a80; } :root:not([data-theme="light"]) .round-chips .good .ic { color: #7ddc8f; } }
 @media (max-width: 1000px) { .rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
