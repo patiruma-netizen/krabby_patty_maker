@@ -165,8 +165,8 @@ table.bom-full { min-width: 1100px; }
   .info-prompt, .schzoom-bar .btn, .swipe-hint { display: none; }
 }
 
-/* Home: timeline and video */
-.tl-sec, .watch { margin-top: 40px; }
+/* Home: timeline. Playtests: videos */
+.tl-sec { margin-top: 40px; }
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
 .tl-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 0 14px; overflow: hidden; position: relative; }
 .tl-item:nth-child(4) .tl-fig img { object-position: center 8%; }
@@ -184,14 +184,14 @@ table.bom-full { min-width: 1100px; }
 .watch-text p { margin: 0 0 12px; max-width: 60ch; }
 .muted { color: var(--muted); font-size: 14px; }
 @media (max-width: 700px) { .watch-grid { grid-template-columns: minmax(0, 1fr); } .watch video { max-width: 360px; } }
-/* Home: three rounds on the final machine */
+/* Playtests: round cards */
 .watch-lede { margin: -4px 0 16px; color: var(--muted); max-width: 72ch; }
 .rounds { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .round { margin: 0; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
 .watch .round video { border: 0; border-radius: 0; aspect-ratio: 540 / 576; max-width: none; }
 .round figcaption { padding: 12px 16px 16px; }
 .round-k { margin: 0; font-family: var(--font-fun, inherit); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--krusty, #c62828); }
-.round h3 { margin: 0 0 8px; font-family: var(--font-fun, inherit); font-weight: 400; font-size: 23px; line-height: 1.15; }
+.round h2 { margin: 0 0 8px; font-family: var(--font-fun, inherit); font-weight: 400; font-size: 23px; line-height: 1.15; }
 .round-chips { list-style: none; margin: 0 0 9px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .round-chips li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--line); background: var(--panel); }
 .round-chips .ic { width: 15px; height: 15px; flex: none; }
@@ -520,7 +520,13 @@ table.bom-one[data-mode="retail"] { min-width: 1100px; }
 .gems2 a { color: var(--accent); text-underline-offset: 2px; }
 @media print { .gems2 li { break-inside: avoid; } }
 
-/* Watch: featured run + smaller cards */
+/* Playtests: speed switch, featured run + smaller cards */
+.speed { display: flex; align-items: center; gap: 4px; margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+.speed[hidden] { display: none; }
+.speed span { margin-right: 6px; }
+.speed button { font: inherit; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 13px; cursor: pointer; }
+.speed button:hover { color: var(--ink); border-color: var(--edge); }
+.speed button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .watch-feature { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); margin-bottom: 28px; }
 .watch-feature .round-k { margin: 2px 0 2px; }
 .feature-h { margin: 0 0 10px; font-family: var(--font-fun, inherit); font-weight: 400; font-size: 30px; line-height: 1.1; }
@@ -531,6 +537,6 @@ table.bom-one[data-mode="retail"] { min-width: 1100px; }
 .watch .rounds-more li:nth-child(2) video { aspect-ratio: 540 / 960; }
 .rounds-more figcaption { padding: 14px 16px; min-width: 0; }
 @media (max-width: 1000px) { .rounds-more { grid-template-columns: minmax(0, 640px); } }
-@media (max-width: 480px) { .watch .rounds-more video { height: 210px; } .rounds-more figcaption { padding: 10px 12px; } .rounds-more .round h3 { font-size: 20px; } }
+@media (max-width: 480px) { .watch .rounds-more video { height: 210px; } .rounds-more figcaption { padding: 10px 12px; } .rounds-more .round h2 { font-size: 20px; } }
 @media (max-width: 700px) { .watch-feature { grid-template-columns: minmax(0, 1fr); } .watch-feature video { max-width: 400px; } }
 @media (max-width: 560px) { .rounds-more li:first-child .round { flex-direction: column; } .watch .rounds-more li:first-child video { width: 100%; height: auto; } }

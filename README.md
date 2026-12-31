@@ -6,6 +6,7 @@ Static website (GitHub Pages). Open `index.html`, or visit the published site.
 |---|---|
 | [Home](index.html) | Krabby Patty Maker |
 | [Description](description.html) | Description of Function |
+| [Playtests](playtests.html) | Gameplay videos |
 | [Schematic](schematic.html) | Schematic |
 | [Drawings](drawings.html) | Dimensioned Drawings |
 | [BOM](bom.html) | Bill of Materials |
